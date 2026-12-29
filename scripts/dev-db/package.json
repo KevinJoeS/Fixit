@@ -1,0 +1,20 @@
+{
+  "name": "fixit-dev-db",
+  "private": true,
+  "type": "module",
+  "description": "Runs a real PostgreSQL server for local development on machines without Docker.",
+  "scripts": {
+    "start": "node dev-db.mjs"
+  },
+  "dependencies": {
+    "embedded-postgres": "17.12.0-beta.19",
+    "pg": "8.23.1"
+  },
+  "allowScripts": {
+    "@embedded-postgres/darwin-arm64@17.12.0-beta.19": true,
+    "@embedded-postgres/darwin-x64@17.12.0-beta.19": true,
+    "@embedded-postgres/linux-arm64@17.12.0-beta.19": true,
+    "@embedded-postgres/linux-x64@17.12.0-beta.19": true,
+    "@embedded-postgres/windows-x64@17.12.0-beta.19": true
+  }
+}

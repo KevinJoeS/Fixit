@@ -1,0 +1,109 @@
+# Ways people might describe a laptop problem, with the problem FixIt should find.
+#
+# Origin: written by the FixIt developer. Not collected from real users.
+
+category: laptop
+
+phrasings:
+  no_power:
+    - My laptop won't turn on
+    - The laptop is completely dead, no lights at all
+    - It refuses to start up when I press the button
+  random_shutdown:
+    - My laptop suddenly shuts down while I am working
+    - It keeps turning off by itself
+  starts_then_stops:
+    - It turns on but then shuts off again after a few seconds
+    - The laptop starts and immediately dies
+  not_charging:
+    - Laptop is not charging
+    - It says plugged in, not charging
+    - The battery stays at 0% even with the charger connected
+    - My laptop doesn't charge anymore
+  slow_charging:
+    - It charges very slowly
+    - Charging takes hours
+  intermittent_charging:
+    - It only charges when I hold the cable at a certain angle
+    - Charging cuts in and out
+  adapter_not_detected:
+    - The AC adapter type cannot be determined
+    - My charger is not recognised by the laptop
+  battery_drain:
+    - Battery drains fast
+    - The battery only lasts 40 minutes
+  hot_while_charging:
+    - The laptop gets hot while charging
+  battery_fluctuates:
+    - The battery percentage jumps from 60 to 20
+  overheating:
+    - My laptop keeps overheating
+    - The fan is really loud and it gets hot
+  slow_performance:
+    - My computer is very slow
+    - Everything lags when I open a few tabs
+  apps_freeze:
+    - Programs freeze all the time
+    - Apps are not responding
+  high_usage:
+    - CPU usage is always at 100%
+    - RAM is always at 100%
+  slow_boot:
+    - It takes 10 minutes to start up
+    - My laptop takes ages to boot
+  black_screen:
+    - The screen stays black but I can hear the fan
+    - Blank display after I press the power button
+  flickering:
+    - The display flickers
+    - My screen keeps flashing
+  screen_lines:
+    - There are vertical lines on my screen
+  external_display_missing:
+    - My HDMI monitor is not detected
+    - The laptop does not recognise the second monitor
+  keys_not_working:
+    - The spacebar is not working
+    - Some keys don't work
+  key_delay:
+    - There is a delay when I type
+    - Keyboard lag, letters appear late
+  keyboard_dead:
+    - The whole keyboard stopped responding
+  wifi_unavailable:
+    - Wi-Fi is not showing up
+    - I have no internet on the laptop
+  wifi_drops:
+    - The wifi keeps dropping
+    - It disconnects from the network every few minutes
+  bluetooth_fault:
+    - Bluetooth headphones will not connect
+  no_sound:
+    - There is no sound from the laptop
+    - The speakers stopped working
+  mic_fault:
+    - My microphone doesn't work in calls
+    - People can't hear me in meetings
+  distorted_sound:
+    - The speakers crackle
+    - Music sounds distorted
+  boot_error:
+    - It says no bootable device
+    - Windows is stuck in automatic repair
+  system_crash:
+    - I get a blue screen every day
+    - Windows keeps crashing
+  driver_issue:
+    - Device manager shows a driver error
+  app_crashes:
+    - Excel crashes when I open a file
+  broken_hinge:
+    - The left hinge is broken
+    - The lid is loose and wobbles
+  cracked_screen:
+    - The screen is cracked
+    - I broke the display
+  damaged_port:
+    - The charging port is broken
+  loose_casing:
+    - The bottom cover is coming apart

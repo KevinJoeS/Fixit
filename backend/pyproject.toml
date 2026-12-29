@@ -1,0 +1,22 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "../ml/evaluation"]
+addopts = "-q --strict-markers --dist loadgroup"
+markers = ["clip: needs the local CLIP model files (python -m app.cli fetch-clip)"]
+filterwarnings = ["error::sqlalchemy.exc.SAWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
+ignore = [
+    "S101",   # assert states an invariant for the reader and the type checker
+    "RUF012", # Pydantic and SQLAlchemy class attributes
+    "B008",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S108"]

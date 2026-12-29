@@ -1,0 +1,388 @@
+# Possible faults.
+#   confirm: user        outside checks can support or rule this out
+#   confirm: technician  it sits inside the laptop, so FixIt never calls it confirmed
+#   cost: free           settings, cleaning or software the user already has
+#   cost: part           a part that plugs in from outside
+#   cost: service        work a technician should do
+#   part                 where it sits in the interface's device diagram; leave it out if it is not in the device
+# self_checks must stay outside the case. The safety engine checks this at start-up.
+
+faults:
+  outlet_problem:
+    name: Wall socket or power strip problem
+    confirm: user
+    cost: free
+    repair: Use a different wall socket, without a power strip.
+    self_checks:
+      - Plug the charger straight into a wall socket that you know works.
+
+  charger_fault:
+    name: Faulty or underpowered charger
+    part: charger
+    confirm: user
+    cost: part
+    repair: Replace the charger with one that matches the laptop maker's voltage, wattage and connector.
+    self_checks:
+      - Check the charger's label against the wattage the laptop maker specifies.
+      - Try another compatible charger if you can borrow one.
+    ask_technician:
+      - Can you test my charger's output before I buy a new one?
+
+  charging_cable_fault:
+    name: Damaged charging cable
+    part: charger
+    confirm: user
+    cost: part
+    repair: Replace the cable, or the whole charger if the cable is fixed to it.
+    self_checks:
+      - Unplug the cable, then look along its length for kinks, cuts or discolouration.
+      - If the cable is detachable, try another one rated for the same wattage.
+    ask_technician:
+      - Is the fault in the cable alone, or in the charger too?
+
+  charging_port_fault:
+    name: Charging port problem
+    part: ports
+    confirm: user
+    cost: service
+    repair: Have the charging port cleaned, repaired or replaced.
+    self_checks:
+      - With the charger unplugged, look into the port with a light for dirt or bent contacts.
+      - Try the laptop's other charging port, if it has one.
+    ask_technician:
+      - Is the port a separate part, or is it fixed to the main board?
+      - Does the port only need cleaning?
+
+  battery_failure:
+    name: Worn or failed battery
+    part: battery
+    confirm: user
+    cost: service
+    repair: Have the battery tested and replaced with one approved by the laptop maker.
+    self_checks:
+      - Read the battery health report in your operating system, and note full-charge against design capacity.
+    ask_technician:
+      - What does your battery test show for capacity and cycle count?
+      - Is the replacement battery original or third-party, and what is its warranty?
+
+  battery_gauge_drift:
+    name: Battery gauge out of step
+    part: battery
+    confirm: user
+    cost: free
+    repair: Let the laptop relearn the battery's range with one full charge and one normal discharge.
+    self_checks:
+      - Charge to 100%, use the laptop on battery until it sleeps by itself, then charge to 100% again.
+
+  charge_limit_setting:
+    name: Charge limit switched on
+    part: software
+    confirm: user
+    cost: free
+    repair: Change the charge limit in the battery settings, or leave it on to slow battery wear.
+    self_checks:
+      - Look for a battery protection or charge limit setting in the maker's app or system settings.
+
+  power_management:
+    name: Power settings or firmware state
+    part: software
+    confirm: user
+    cost: free
+    repair: Reset the power state, then install the maker's firmware and power updates.
+    self_checks:
+      - Shut down, unplug the charger, hold the power button for 20 seconds, then plug in and start again.
+      - Install pending system and firmware updates from the laptop maker.
+
+  power_circuit_fault:
+    name: Main board or power circuit fault
+    part: mainboard
+    confirm: technician
+    cost: service
+    repair: Have a technician test the main board. Ask for a board repair price as well as a board replacement price.
+    ask_technician:
+      - Can the board be repaired, or would you replace it?
+      - What did you measure that points to the board and not the battery or port?
+
+  cooling_problem:
+    name: Blocked vents or failing fan
+    part: cooling
+    confirm: user
+    cost: service
+    repair: Have the fan and cooling system cleaned, and the fan replaced if it is worn.
+    self_checks:
+      - Use the laptop on a hard, flat surface so that its vents are clear.
+      - With the laptop off, wipe dust away from the outside of the vents with a dry cloth.
+    ask_technician:
+      - Is the fan worn, or does the cooling system only need cleaning?
+
+  background_load:
+    name: Heavy apps running in the background
+    part: software
+    confirm: user
+    cost: free
+    repair: Close or uninstall the apps that use the most, and stop them from starting automatically.
+    self_checks:
+      - Sort running apps by processor and memory use in Task Manager or Activity Monitor.
+      - Turn off start-up apps that you do not need.
+
+  malware:
+    name: Unwanted or harmful software
+    part: software
+    confirm: user
+    cost: free
+    repair: Remove what the security scan finds, then change important passwords from another device.
+    self_checks:
+      - Run a full scan with your operating system's built-in security tool.
+
+  storage_full:
+    name: Storage almost full
+    part: storage
+    confirm: user
+    cost: free
+    repair: Free up space until at least 15% of the drive is empty.
+    self_checks:
+      - Move large files to another drive, empty the recycle bin and uninstall apps you no longer use.
+
+  insufficient_memory:
+    name: Not enough memory for your apps
+    part: memory
+    confirm: user
+    cost: service
+    repair: Ask whether the memory can be upgraded. Some laptops have memory that cannot be changed.
+    self_checks:
+      - Keep fewer apps and browser tabs open, and see whether the laptop stays responsive.
+    ask_technician:
+      - Can this model's memory be upgraded, and to what size?
+
+  slow_drive:
+    name: Slow hard disk
+    part: storage
+    confirm: user
+    cost: service
+    repair: Ask about moving to a solid-state drive, which often helps an older laptop more than any other upgrade.
+    self_checks:
+      - Check in your system settings whether the main drive is a hard disk or an SSD.
+    ask_technician:
+      - Does this model accept an SSD, and will you copy my data across?
+
+  drive_failing:
+    name: Failing storage drive
+    part: storage
+    confirm: user
+    cost: service
+    repair: Back up now, then have the drive tested and replaced.
+    self_checks:
+      - Copy important files to another drive or a cloud service before you do anything else.
+    ask_technician:
+      - What does the drive's health report show?
+      - Can you recover or copy my data, and what does that cost?
+
+  memory_fault:
+    name: Faulty memory
+    part: memory
+    confirm: technician
+    cost: service
+    repair: Have the memory tested and replaced if it is faulty.
+    self_checks:
+      - Run the memory test that comes with your system or the laptop maker's built-in diagnostics.
+    ask_technician:
+      - Is the memory a separate part on this model, or fixed to the main board?
+
+  os_corruption:
+    name: Damaged operating system files
+    part: software
+    confirm: user
+    cost: free
+    repair: Back up your files, then repair or reinstall the operating system.
+    self_checks:
+      - Back up your files, then use your system's built-in repair option.
+
+  driver_fault:
+    name: Driver problem
+    part: software
+    confirm: user
+    cost: free
+    repair: Install the driver from the laptop maker's support page, or go back to the previous version.
+    self_checks:
+      - Check the laptop maker's support page for updated drivers for your exact model.
+      - If the problem began after an update, go back to the earlier driver or restore point.
+
+  app_fault:
+    name: Fault in one app
+    part: software
+    confirm: user
+    cost: free
+    repair: Update or reinstall the app.
+    self_checks:
+      - Update the app, then uninstall and reinstall it if the problem stays.
+
+  display_panel_fault:
+    name: Display panel damage
+    part: display
+    confirm: user
+    cost: service
+    repair: Have the display panel replaced.
+    self_checks:
+      - Connect an external monitor or TV so that you can keep working and back up your files.
+    ask_technician:
+      - Is the price for the panel only, or for the whole lid?
+      - Will the replacement match the original resolution and brightness?
+
+  display_cable_fault:
+    name: Loose or worn screen cable
+    part: display
+    confirm: technician
+    cost: service
+    repair: Have the screen cable checked and replaced. It usually costs less than a new panel.
+    self_checks:
+      - Keep the lid at an angle where the picture is steady until the laptop is inspected.
+    ask_technician:
+      - Did you test the cable before you recommended a new panel?
+
+  graphics_fault:
+    name: Graphics hardware fault
+    part: mainboard
+    confirm: technician
+    cost: service
+    repair: Have a technician test the graphics hardware, which is often part of the main board.
+    ask_technician:
+      - Is the graphics chip on the main board in this model?
+
+  display_output_settings:
+    name: Display output settings
+    part: software
+    confirm: user
+    cost: free
+    repair: Choose the right display mode and input.
+    self_checks:
+      - Check that the monitor is set to the input you plugged into.
+      - Open the display settings and choose to extend or duplicate the screen.
+
+  external_link_fault:
+    name: Faulty display cable, adapter or port
+    confirm: user
+    cost: part
+    repair: Replace the cable or adapter that fails.
+    self_checks:
+      - Try a different cable, then a different port on the laptop or the monitor.
+
+  keyboard_debris:
+    name: Dirt under the keys
+    part: keyboard
+    confirm: user
+    cost: free
+    repair: Clean around the keys from the outside, or have the keyboard cleaned.
+    self_checks:
+      - Shut down, tilt the laptop and brush gently between the keys with a soft, dry brush.
+
+  keyboard_hardware:
+    name: Keyboard hardware fault
+    part: keyboard
+    confirm: user
+    cost: service
+    repair: Have the keyboard repaired or replaced.
+    self_checks:
+      - Use a USB or Bluetooth keyboard until the laptop is repaired.
+    ask_technician:
+      - Can single keys be replaced, or only the whole keyboard?
+
+  keyboard_settings:
+    name: Keyboard settings
+    part: software
+    confirm: user
+    cost: free
+    repair: Turn off Filter Keys or Slow Keys, and check the keyboard layout.
+    self_checks:
+      - Open the accessibility settings and turn off Filter Keys, Slow Keys and Sticky Keys.
+      - Check that the keyboard language and layout match your keyboard.
+
+  router_fault:
+    name: Router or internet connection problem
+    confirm: user
+    cost: free
+    repair: Restart or move the router, or contact your internet provider.
+    self_checks:
+      - Unplug the router for 30 seconds, plug it back in and wait for it to reconnect.
+
+  wireless_settings:
+    name: Wireless settings
+    part: software
+    confirm: user
+    cost: free
+    repair: Turn wireless back on, then set up the network or accessory again.
+    self_checks:
+      - Turn aeroplane mode off, then switch wireless off and on.
+      - Forget the network or accessory in settings, then connect to it again.
+
+  wireless_hardware_fault:
+    name: Wireless card or antenna fault
+    part: wireless
+    confirm: technician
+    cost: service
+    repair: Have the wireless card tested. A small USB adapter is often a cheaper fix.
+    self_checks:
+      - Try a USB wireless adapter or a network cable, if you have one.
+    ask_technician:
+      - Is the wireless card replaceable in this model?
+
+  accessory_fault:
+    name: Fault in the accessory
+    confirm: user
+    cost: part
+    repair: Charge, reset or replace the accessory.
+    self_checks:
+      - Charge the accessory fully and reset it as its manual describes.
+
+  audio_settings:
+    name: Sound settings or app permissions
+    part: software
+    confirm: user
+    cost: free
+    repair: Choose the right sound device and allow the app to use it.
+    self_checks:
+      - Open the sound settings, then choose the right output and input device and raise the volume.
+      - Check in the privacy settings that the app may use the microphone.
+
+  speaker_fault:
+    name: Speaker hardware fault
+    part: speakers
+    confirm: user
+    cost: service
+    repair: Have the speakers replaced, or use headphones or an external speaker.
+    self_checks:
+      - Use headphones or an external speaker until the laptop is repaired.
+    ask_technician:
+      - Is it one speaker or both, and are they sold separately?
+
+  microphone_fault:
+    name: Microphone hardware fault
+    confirm: user
+    cost: service
+    repair: Use a headset, or have the built-in microphone replaced.
+    self_checks:
+      - Use a headset with a microphone until the laptop is repaired.
+    ask_technician:
+      - Is the microphone part of the lid or a separate part?
+
+  hinge_fault:
+    name: Broken hinge or hinge mounting
+    part: hinges
+    confirm: user
+    cost: service
+    repair: Have the hinge and its mounting repaired before the lid or screen cable is damaged.
+    self_checks:
+      - Leave the lid at one angle, and support it with both hands if you must move it.
+    ask_technician:
+      - Is the hinge itself broken, or the mounting in the casing?
+      - Has the screen cable been strained?
+
+  casing_fault:
+    name: Loose or broken casing
+    part: casing
+    confirm: user
+    cost: service
+    repair: Have the casing refitted or the broken part replaced.
+    self_checks:
+      - Keep dust and liquids away from the gap, and do not squeeze the case shut.
+    ask_technician:
+      - What pushed the case apart, and is the battery flat?

@@ -1,0 +1,85 @@
+# The whole application. Fill in .env first, then run: docker compose up --build
+# It opens on http://localhost:8080. README.md explains the rest.
+
+name: fixit
+
+x-api: &api
+  build: ./backend
+  image: fixit-api
+  environment:
+    ENVIRONMENT: production
+    DATABASE_URL: postgresql+psycopg://fixit:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/fixit
+    # The web app calls the API through nginx, on its own address. No other site needs access.
+    CORS_ORIGINS: http://localhost:8080
+    ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+    STORAGE_DIR: /data/storage
+    VISION_PROVIDER: ${VISION_PROVIDER:-auto}
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: fixit
+      POSTGRES_USER: fixit
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      # Over the network: while a new database is being set up, it answers on its local socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "fixit", "-d", "fixit"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # Brings the tables up to date, then ends.
+  migrate:
+    <<: *api
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *api
+    volumes:
+      - storage:/data/storage
+      - models:/srv/fixit/ml/models
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    image: fixit-web
+    ports:
+      # This computer only. FixIt has no sign-in: whoever can open this address can see and change everything.
+      - "${WEB_ADDRESS:-127.0.0.1:8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/favicon.svg"]
+      interval: 10s
+      timeout: 5s
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  db:
+  storage:
+  models:

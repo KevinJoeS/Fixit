@@ -1,0 +1,156 @@
+slug: laptop
+name: Laptop
+plural: Laptops
+
+specifications:
+  - key: operating_system
+    label: Operating system
+    type: choice
+    options: [Windows 11, Windows 10, macOS, Linux, ChromeOS, Other]
+  - key: processor
+    label: Processor
+    type: text
+    placeholder: Intel Core i5-1135G7
+  - key: ram_gb
+    label: Memory (RAM)
+    type: integer
+    unit: GB
+    min: 1
+    max: 512
+  - key: storage_gb
+    label: Storage capacity
+    type: integer
+    unit: GB
+    min: 8
+    max: 32768
+  - key: storage_type
+    label: Storage type
+    type: choice
+    options: [SSD, Hard disk]
+
+usage_profiles:
+  - {key: everyday, label: "Browsing, email and streaming"}
+  - {key: office, label: "Office work or study"}
+  - {key: technical, label: "Programming or data work"}
+  - {key: creative, label: "Photo, video or 3D work"}
+  - {key: gaming, label: "Gaming"}
+
+# Planning defaults, not measurements. The app labels them as assumptions and
+# lets the user replace each one.
+planning:
+  weight_kg: 2.0
+  service_life_years: 6
+  new_device_life_years: 5
+  note: FixIt planning assumption for a typical laptop, not a measured figure.
+
+image_views:
+  - key: front
+    label: Front view
+    guidance: Lid open, whole laptop in frame.
+    damage: [cracked_screen, hinge_damage, casing_damage, physical_deformation]
+  - key: back
+    label: Back view
+    guidance: Lid closed, or the underside, in even light.
+    damage: [casing_damage, physical_deformation, battery_swelling, corrosion]
+  - key: screen
+    label: Screen
+    guidance: Straight on, once with the screen on if it still lights up.
+    damage: [cracked_screen]
+  - key: keyboard
+    label: Keyboard
+    guidance: From above, all keys visible.
+    damage: [keyboard_damage, corrosion, battery_swelling]
+  - key: charging_port
+    label: Charging port
+    guidance: Close up and in focus, with the charger unplugged.
+    damage: [port_damage, corrosion]
+  - key: hinges
+    label: Hinges
+    guidance: Both hinges, lid half open.
+    damage: [hinge_damage, casing_damage]
+  - key: other
+    label: Other visible damage
+    guidance: Close up, then one step back for context.
+    damage: [cracked_screen, hinge_damage, casing_damage, port_damage, keyboard_damage, corrosion, physical_deformation, battery_swelling]
+
+damage_classes:
+  - key: cracked_screen
+    label: Cracked screen
+    look_for: Crack lines, shattered glass, dark ink-like blotches or impact marks on the display.
+    consequences: Cracks tend to spread, and loose glass can cut you. The display may fail completely.
+    next_action: Avoid pressing on the screen, and ask for a quote for a replacement display panel.
+    uncertainty: Reflections, scratches and dirt can look like cracks. A photo cannot show whether the panel beneath still works.
+    faults: [display_panel_fault]
+    clip:
+      damaged: [a laptop with a cracked screen, a laptop with a shattered broken display, a close-up of cracked screen glass]
+      intact: [a laptop with an undamaged screen, a laptop with a clean intact display, a close-up of a smooth screen]
+  - key: hinge_damage
+    label: Broken or separated hinge
+    look_for: A gap at the hinge, a lid that sits crooked, cracked plastic around the hinge or a lifted corner.
+    consequences: Opening and closing the lid puts strain on the screen cable and the casing around the hinge.
+    next_action: Keep the lid at one angle, and have the hinge inspected before it damages the screen cable.
+    uncertainty: A photo cannot show stiffness or whether the hinge mounting inside is broken.
+    faults: [hinge_fault]
+    clip:
+      damaged: [a laptop with a broken hinge, a laptop hinge separating from the case, a laptop lid coming off its hinge]
+      intact: [a laptop with intact hinges, a laptop hinge in good condition, a laptop lid properly attached]
+  - key: casing_damage
+    label: Damaged casing
+    look_for: Cracks, missing pieces, dents or open seams in the outer shell.
+    consequences: Gaps let in dust and moisture, and a dent can press on parts inside.
+    next_action: Keep the gap clean and dry, and ask a technician whether the shell alone can be replaced.
+    uncertainty: A photo shows the outside only, not whether anything behind the damage is affected.
+    faults: [casing_fault]
+    clip:
+      damaged: [a laptop with a cracked case, a laptop with a dented broken casing, a laptop with a damaged outer shell]
+      intact: [a laptop with an undamaged case, a laptop with a clean smooth casing, a laptop with an intact outer shell]
+  - key: port_damage
+    label: Damaged port
+    look_for: A bent, broken or missing connector, cracked plastic around the port, or debris inside it.
+    consequences: The charger may connect poorly, which can make the plug overheat.
+    next_action: Stop using the port if the plug feels loose or hot, and ask for a port repair quote.
+    uncertainty: Fine contact damage is rarely visible in a photo, and shadows can look like debris.
+    faults: [charging_port_fault]
+    clip:
+      damaged: [a damaged charging port, a broken laptop port with bent pins, a laptop charging port with cracked plastic]
+      intact: [an undamaged charging port, a clean laptop port, a laptop charging port in good condition]
+  - key: keyboard_damage
+    label: Keyboard damage
+    look_for: Missing, broken or lifted keys, or cracks in the key area.
+    consequences: Exposed key mechanisms collect dirt, and nearby keys may stop working.
+    next_action: Keep liquids and crumbs away, and ask whether single keys can be replaced.
+    uncertainty: A photo cannot show whether a key still registers when pressed.
+    faults: [keyboard_hardware]
+    clip:
+      damaged: [a laptop keyboard with missing keys, a broken laptop keyboard, a laptop keyboard with damaged keycaps]
+      intact: [a laptop keyboard with all keys in place, an undamaged laptop keyboard, a clean complete laptop keyboard]
+  - key: corrosion
+    label: Visible corrosion
+    look_for: Green, white or brown crust or staining on metal contacts, ports or screws.
+    consequences: Corrosion usually follows moisture and can keep spreading to parts you cannot see.
+    next_action: Stop charging through a corroded port, and have the inside inspected for moisture damage.
+    uncertainty: Dirt and residue can look like corrosion, and a photo cannot show whether it reaches inside.
+    faults: [charging_port_fault, power_circuit_fault]
+    clip:
+      damaged: [corroded metal contacts on electronics, green corrosion on a laptop port, rusty connectors on a computer]
+      intact: [clean metal contacts on electronics, a clean laptop port, shiny connectors on a computer]
+  - key: physical_deformation
+    label: Bent or warped body
+    look_for: A body that is bent, twisted or no longer sits flat.
+    consequences: A bent frame can press on the battery and the circuit board.
+    next_action: Do not try to bend it back. Have a technician check the battery and frame.
+    uncertainty: Camera angle and lens distortion can make a straight edge look curved.
+    faults: [casing_fault]
+    clip:
+      damaged: [a bent laptop, a warped laptop that does not sit flat, a laptop with a twisted frame]
+      intact: [a straight flat laptop, a laptop sitting flat on a table, a laptop with a straight frame]
+  - key: battery_swelling
+    label: Possible battery swelling
+    look_for: A bulging underside, a raised keyboard deck or trackpad, or case halves pushed apart from inside.
+    consequences: A swollen battery can catch fire.
+    next_action: Stop using and charging the laptop until you have checked it, and do not press on the bulge.
+    uncertainty: A photo can only suggest swelling. Check whether the laptop still sits flat and the trackpad is level.
+    faults: [battery_failure]
+    clip:
+      damaged: [a laptop with a swollen battery bulging, a laptop case bulging open from battery swelling, a laptop trackpad raised by a swollen battery]
+      intact: [a slim flat laptop, a laptop with a flat closed case, a laptop with a level trackpad]

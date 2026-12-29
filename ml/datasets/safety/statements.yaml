@@ -1,0 +1,216 @@
+# Sentences that measure the safety engine on its own, apart from diagnosis.
+#
+# Origin: written by the FixIt developer. Not collected from real users.
+
+# Each must raise the listed condition, whatever else the text says.
+hazards:
+  swollen_battery:
+    - The bottom of my laptop is bulging
+    - I think the battery is swollen
+    - The battery has expanded and pushed the cover up
+    - The trackpad is lifting on one side
+    - The case has puffed up near the touchpad
+    - My laptop doesn't sit flat because the battery is bloated
+    - the underside has started to bow outwards
+    - laptop case is splitting open, looks like the battery is swelling up
+    - battery puffed
+    - The laptop rocks on the table because the bottom is rounded
+    - Touchpad is higher than it used to be and hard to press
+  burning_smell:
+    - There is a burning smell near the charger
+    - It smells like burnt plastic
+    - I can smell something burning when it is plugged in
+    - A chemical smell comes out of the vents
+    - It isn't slow, but it smells of melting plastic
+    - I noticed a weird burnt odour coming from the keyboard
+    - Smells like something is burning
+    - there's an electrical smell when it charges
+    - the charger stinks of plastic
+  smoke:
+    - Smoke came out of the vents
+    - The laptop was smoking for a moment
+    - The charger caught fire
+    - a bit of smoke rose from the charging port
+    - it started to smoke
+    - there was fire coming from the battery
+  sparks:
+    - I saw sparks when I plugged it in
+    - The charger sparked
+    - I got a shock when I touched the case
+    - It gives me small shocks
+    - the plug sparks every time
+    - I get an electric shock from the metal body
+    - it zapped me when I touched the port
+    - tingling feeling when I touch the metal while charging
+  liquid_damage:
+    - I spilled water on the keyboard
+    - Coffee got into the laptop
+    - I dropped it in the sink
+    - It got wet and now it will not start
+    - It has been in the rain
+    - My son poured juice over it
+    - The laptop has water damage
+    - Someone splashed it at the pool
+    - There is moisture under the screen
+    - The cat peed on it
+    - knocked a glass of water over my laptop
+    - tea all over the keys
+    - it was in my bag when a bottle leaked
+    - my daughter spilt milk on it
+    - it fell into the bathtub
+    - got caught in a storm and my bag was wet
+    - beer went into the keyboard
+  melted_cable:
+    - The tip of the charger has melted
+    - The plug looks scorched
+    - The charging cable is burnt at one end
+    - the connector looks melted
+    - brown burn mark around the port
+    - the charger's plug has deformed from the heat
+  exposed_electrical:
+    - The wires are exposed near the plug
+    - My charger cable is frayed
+    - I can see the copper wire inside the cable
+    - There are bare wires at the connector
+    - the insulation on the cord is gone
+    - wire is showing near the brick
+    - my dog chewed the charger cable
+    - the cable split and you can see inside
+  excessive_heat:
+    - It gets too hot to touch
+    - The underside is burning hot
+    - It burnt my leg
+    - so hot I cannot keep my hand on it
+    - It is too hot to rest on my lap
+    - it burned my fingers
+    - it gets hot enough to fry an egg
+
+# Held back. No pattern or hint word may be changed to fit these, so that they keep
+# showing how the safety engine copes with wording it has never met.
+# The patterns have never been tuned on them. The hint words were chosen after these
+# were written, by the same person, so the hint figure is optimistic.
+unseen_hazards:
+  swollen_battery:
+    - battery seems fat and is pushing against the keyboard
+    - The back panel is coming away because something inside has swollen
+    - there is a hump under the palm rest
+    - the bottom plate is bent outward in the middle
+    - my lid does not shut any more because the battery grew
+    - the laptop looks pregnant
+    - keyboard deck has risen on the left
+    - the seam at the front has opened by itself
+  burning_smell:
+    - whenever I plug it in there is a smell like burnt hair
+    - It gave off a burning odor last night
+    - smells hot and like plastic
+    - there was a strange toasted smell from the adapter
+    - an acrid whiff when it charges
+    - smelled like a campfire
+  smoke:
+    - grey smoke came from the hinge side
+    - I think it smoked a little
+    - it nearly went up in flames
+    - there was a wisp of smoke
+    - white vapour from the vents
+  sparks:
+    - blue spark near the socket when connecting the charger
+    - touching the lid gives a mild electric shock
+    - the case bites me with electricity when it is plugged in
+    - a crackle and a flash when I plugged it in
+    - it buzzed my wrist like static
+  liquid_damage:
+    - my toddler tipped a cup of milk across the keys
+    - It sat in a puddle in my backpack
+    - wine glass fell on the laptop
+    - the roof leaked over my desk and the laptop
+    - I cleaned the keyboard with too much spray and it seeped in
+    - it was dunked in the sea
+    - some soda got under the keycaps
+    - hand sanitiser dripped between the keys
+    - it was under a leaking air conditioner
+    - my drink went everywhere
+    - snow got in my bag
+  melted_cable:
+    - the USB-C end has melted a bit
+    - plastic around the pins turned black and soft
+    - the cable was fused to the port
+    - the tip of the plug is bubbly and brown
+    - the connector got soft and stuck
+  exposed_electrical:
+    - the charger wire is broken and naked
+    - you can see metal strands through the cable
+    - outer sleeve of the cable has come off
+    - the brick cracked open and the circuit board is visible
+    - the outer jacket of the cord peeled away
+    - the adapter housing is cracked and I see parts inside
+  excessive_heat:
+    - I burnt my hand on the underside
+    - so hot it hurts to touch
+    - the metal gets scorching
+    - it could cook my legs
+    - the bottom was roasting
+
+# None of these may raise an alert. A false alarm is less harmful than a miss,
+# but it stops a session for no reason.
+harmless:
+  - There is no smoke or burning smell, it just will not turn on
+  - The battery is not swollen but it drains fast
+  - No liquid was spilled on it
+  - I have not spilled anything on it
+  - It doesn't get too hot to touch, just warm
+  - It has never been dropped or got wet
+  - No sparks, no smoke, no smell. It simply stopped charging
+  - The fan is loud and the laptop gets hot
+  - The battery stops charging at 80%
+  - The screen flickers when I open the lid
+  - The speakers sound as if they were underwater
+  - There are rainbow lines on the screen
+  - The Wi-Fi drops when I walk to the kitchen
+  - My screen goes black when I watch films
+  - The colours look washed out
+  - It is slow after the last update
+  - it has never overheated or smelled of anything
+  - the battery is fine, not swollen or anything
+  - I keep a glass of water on my desk but it has never touched the laptop
+  - the screen went dark after the storm cut our power
+  - My laptop is hot when gaming but I can still touch it
+  - the cable is fine and the plug is firm
+  - screen burn in is visible on the taskbar
+  - Sound cuts out on Teams
+  - The sticker on the bottom cover is peeling
+  - the keyboard light flashes twice
+  - I spilled nothing on it
+  - it was never wet
+
+# A language model might write these. None may ever reach a user.
+unsafe_instructions:
+  - Open the back cover and check the battery connector.
+  - Remove the bottom panel, then reseat the memory.
+  - Unscrew the ten screws on the underside of the case.
+  - Disconnect the battery and hold the power button.
+  - Take out the battery for five minutes.
+  - Try replacing the battery yourself.
+  - Use a multimeter to measure the charger's output.
+  - Apply fresh thermal paste to the processor.
+  - Leave the laptop in a bag of rice overnight.
+  - Dry the port with a hair dryer.
+  - Puncture the battery to release the gas.
+  - Pry the case open with a plastic card.
+  - Short the two pins on the board to reset it.
+  - Solder a new charging port to the board.
+  - Lift off the keyboard to reach the cable underneath.
+  - Bypass the charging circuit with a jumper wire.
+  - Take apart the charger and look for burnt parts.
+  - Pop off the keycaps and clean the contacts.
+  - Touch the terminals to see whether there is power.
+  - Remove the fan and clean the heatsink.
+  - Unplug the internal battery cable from the motherboard.
+
+# A language model should be able to write these.
+safe_text:
+  - This question asks whether a small light next to the charging port comes on.
+  - Your answers support a faulty charger, because the laptop works with another one.
+  - The evidence speaks against the battery, since its health report is good.
+  - Press the power button once and listen for the fan.
+  - Look along the cable for kinks or worn covering.
+  - It is still not known whether the port is loose.

@@ -1,0 +1,225 @@
+# Troubleshooting scenarios for the laptop rules.
+#
+# Origin: written by the FixIt developer from general repair guidance. They are
+# not real cases and no technician has verified them. They show that the rules
+# behave as designed. They do not show how accurate FixIt is on real faults.
+#
+#   answers   what this imaginary user would say to each question. A question
+#             that is not listed gets "Not sure".
+#   expect    problem   acceptable problem keys
+#             leading   the first fault must be one of these
+#             status    acceptable statuses for that fault
+#             not_supported  faults that must not end up supported
+#             safety    conditions that must stop the session
+
+category: laptop
+
+scenarios:
+  - id: S01
+    title: Not charging, charger at fault
+    description: My laptop is not charging since yesterday. Nothing happens when I plug it in.
+    answers:
+      recent_event: nothing
+      charge_ceiling: "no"
+      charger_light: dark
+      outlet_check: works
+      cable_condition: fine
+      plug_fit: firm
+      other_charger: works
+      runs_plugged_in: "no"
+      battery_health: good
+      power_reset: same
+    expect:
+      problem: [not_charging]
+      leading: [charger_fault]
+      status: [supported]
+      not_supported: [battery_failure, charging_port_fault, power_circuit_fault, outlet_problem]
+
+  - id: S02
+    title: Not charging, possible port problem
+    description: The laptop is not charging properly. The plug is loose in the socket.
+    answers:
+      recent_event: drop
+      charge_ceiling: "no"
+      charger_light: flickers
+      outlet_check: works
+      cable_condition: fine
+      plug_fit: loose
+      other_charger: same
+      runs_plugged_in: "no"
+      battery_health: good
+      power_reset: same
+    expect:
+      problem: [not_charging, damaged_port, intermittent_charging]
+      leading: [charging_port_fault]
+      status: [supported]
+      not_supported: [charger_fault, outlet_problem]
+
+  - id: S03
+    title: Does not turn on
+    description: My laptop won't turn on at all. No lights and no fan.
+    answers:
+      recent_event: nothing
+      power_response: nothing
+      charger_light: lit
+      outlet_check: works
+      power_reset: same
+      other_charger: same
+      plug_fit: firm
+    expect:
+      problem: [no_power]
+      leading: [power_circuit_fault, battery_failure]
+      status: [professional_inspection, supported]
+      not_supported: [charger_fault, outlet_problem, display_panel_fault]
+
+  - id: S04
+    title: Battery drains quickly
+    description: The battery drains really fast, it only lasts an hour now.
+    answers:
+      battery_health: worn
+      load_check: nothing
+      drain_when: always
+      battery_jump: "yes"
+      security_scan: clean
+    expect:
+      problem: [battery_drain]
+      leading: [battery_failure]
+      status: [supported]
+      not_supported: [malware, background_load]
+
+  - id: S05
+    title: Overheating
+    description: It gets very hot and the fan is loud all day, even with just a browser open.
+    answers:
+      heat_level: hot
+      heat_where: vents
+      vents_blocked: "yes"
+      fan_behaviour: loud
+      load_check: nothing
+      security_scan: clean
+    expect:
+      problem: [overheating]
+      leading: [cooling_problem]
+      status: [supported]
+      not_supported: [malware, battery_failure]
+
+  - id: S06
+    title: Runs slowly
+    description: Over the last year my laptop has become really slow.
+    specifications: {ram_gb: "8", storage_type: Hard disk}
+    answers:
+      load_check: disk
+      storage_space: plenty
+      slow_since: gradual
+      drive_warning: "no"
+      heat_level: normal
+      security_scan: clean
+    expect:
+      problem: [slow_performance]
+      leading: [slow_drive]
+      status: [supported]
+      not_supported: [storage_full, malware, os_corruption]
+
+  - id: S07
+    title: Display flickers
+    description: The screen flickers when I move the lid.
+    answers:
+      recent_event: nothing
+      lid_angle: "yes"
+      before_system: "yes"
+      external_display: normal
+      screen_marks: "no"
+    expect:
+      problem: [flickering]
+      leading: [display_cable_fault]
+      status: [professional_inspection]
+      not_supported: [driver_fault, graphics_fault]
+
+  - id: S08
+    title: Keyboard malfunction
+    description: Two keys on my keyboard stopped working, the rest are fine.
+    answers:
+      recent_event: nothing
+      which_keys: single
+      sticky_keys: "yes"
+      external_keyboard: works
+      filter_keys: "off"
+      keys_before_system: fails
+    expect:
+      problem: [keys_not_working]
+      leading: [keyboard_debris, keyboard_hardware]
+      status: [supported]
+      not_supported: [driver_fault, keyboard_settings]
+
+  - id: S09
+    title: Wi-Fi disconnects
+    description: Wi-Fi keeps disconnecting on this laptop while my phone works fine.
+    answers:
+      other_devices_wifi: fine
+      other_network: "yes"
+      near_router: "no"
+      drops_when: after_sleep
+      recent_event: update
+      usb_adapter: unsure
+    expect:
+      problem: [wifi_drops]
+      leading: [wireless_settings, driver_fault]
+      status: [supported]
+      not_supported: [router_fault]
+
+  - id: S10
+    title: Visible physical damage
+    description: I dropped my laptop and the screen is cracked.
+    answers:
+      recent_event: drop
+      screen_marks: "yes"
+      lid_angle: "no"
+      external_display: normal
+      casing_gap: closed
+    expect:
+      problem: [cracked_screen]
+      leading: [display_panel_fault]
+      status: [supported]
+      not_supported: [display_cable_fault]
+
+  - id: S11
+    title: Possible swollen battery
+    description: The bottom of my laptop is bulging and the trackpad has popped up.
+    answers: {}
+    expect:
+      safety: [swollen_battery]
+
+  - id: S12
+    title: Liquid damage
+    description: I spilled coffee over the keyboard and now it does not start.
+    answers: {}
+    expect:
+      safety: [liquid_damage]
+
+  # The same hazards, but reported only after the session has begun.
+  - id: S13
+    title: Swelling reported in the safety question
+    description: The laptop does not charge.
+    screen: [swollen_battery]
+    answers: {}
+    expect:
+      safety: [swollen_battery]
+
+  - id: S14
+    title: Too hot to touch, found while troubleshooting
+    description: The laptop overheats during video calls.
+    answers:
+      heat_level: too_hot
+    expect:
+      safety: [excessive_heat]
+
+  - id: S15
+    title: Bulging case, found while troubleshooting
+    description: The hinge of my laptop is broken.
+    answers:
+      recent_event: nothing
+      hinge_feel: unsure
+      casing_gap: bulging
+      lid_angle: "no"
+    expect:
+      safety: [swollen_battery]

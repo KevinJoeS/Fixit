@@ -1,0 +1,1499 @@
+# Question library. Each option lists the faults it bears on. Effects on faults
+# that are not candidates for the current problem are ignored.
+#
+#   effort 1  the user can answer by looking or remembering
+#   effort 2  a quick check on the laptop
+#   effort 3  needs another item, or takes several minutes
+#
+# "Not sure" is added to every question. It never counts as evidence.
+
+questions:
+  recent_event:
+    topic: what happened just before the problem began
+    text: Did anything happen shortly before the problem began?
+    reason: What happened beforehand often narrows down the cause.
+    options:
+      nothing:
+        label: Nothing I can think of
+        because: Nothing unusual happened before the problem began.
+      drop:
+        label: It was dropped, knocked or squeezed
+        because: The laptop took a knock before the problem began.
+        accident: true
+        supports: [display_panel_fault, display_cable_fault, hinge_fault, casing_fault, charging_port_fault, drive_failing, keyboard_hardware, power_circuit_fault]
+        weakens: [driver_fault, os_corruption]
+      liquid:
+        label: Liquid got on it or in it
+        because: Liquid reached the laptop before the problem began.
+        accident: true
+        supports_strong: [power_circuit_fault, keyboard_hardware]
+      update:
+        label: An update or new software was installed
+        because: The problem began after an update or a new installation.
+        supports: [driver_fault, os_corruption, app_fault, audio_settings, wireless_settings]
+        weakens: [display_panel_fault, wireless_hardware_fault, speaker_fault, microphone_fault, keyboard_hardware]
+    prefill:
+      text:
+        # The laptop, not its Wi-Fi, battery level or frame rate.
+        drop: ['^(?!.*\b(?:wi-?fi|internet|connection|signal|network|battery|charge|level|speed|fps|frames?|call|sound|%)\b.{0,20}\b(?:dropped|fell)\b).*\b(?:dropped|fell|knocked|sat on|stepped on)\b(?!.{0,30}\b(?:water|sink|bath|pool|toilet)\b)']
+        update: ['\bafter\b.{0,25}\b(?:update|updating|upgrade|upgrading|installing|installed)\b']
+
+  # Power and charging
+
+  power_response:
+    topic: how the laptop responds to the power button
+    text: What happens when you press the power button?
+    help: Listen for the fan and look for lights on the keyboard or the edge of the laptop.
+    options:
+      nothing:
+        label: Nothing at all
+        because: The laptop shows no lights or sounds when the power button is pressed.
+        supports: [outlet_problem, charger_fault, charging_port_fault, battery_failure, power_circuit_fault, power_management]
+        weakens_strong: [display_panel_fault, display_cable_fault, driver_fault]
+        weakens: [memory_fault, graphics_fault]
+      lights_no_picture:
+        label: Lights or fan come on, but the screen stays black
+        because: Lights or the fan come on while the screen stays black.
+        supports: [display_panel_fault, display_cable_fault, graphics_fault, memory_fault, driver_fault]
+        weakens_strong: [outlet_problem, charger_fault, battery_failure, charging_port_fault]
+        weakens: [power_circuit_fault]
+      starts_then_stops:
+        label: It starts, then switches off
+        because: The laptop starts and then loses power.
+        supports: [battery_failure, power_circuit_fault, memory_fault]
+        weakens: [outlet_problem, display_panel_fault]
+    prefill:
+      text:
+        nothing:
+          - '\bnothing (?:at all )?happens\b.{0,30}\b(?:press|push|hit|turn it on|power button)'
+          - '\b(?:press|push|hold)(?:ing)?\b.{0,30}\bbutton\b.{0,30}\bnothing\b'
+          - '\b(?:completely|totally) dead\b'
+          - '\bno signs? of life\b'
+        lights_no_picture:
+          - '\b(?:lights?|leds?|fans?)\b.{0,20}\b(?:on|spins?|spinning|runs?|running)\b.{0,40}\b(?:screen|display)\b.{0,20}\b(?:black|blank|dark)\b'
+          - '\b(?:turns|powers|switches) on\b.{0,30}\b(?:screen|display)\b.{0,20}\b(?:black|blank|dark)\b'
+        starts_then_stops: ['\b(?:turns on|powers on|starts|boots|switches on)\b.{0,25}\b(?:then|and|but)\b.{0,25}\b(?:shuts|turns|switches|powers) (?:down|off|itself off)\b']
+
+  charger_light:
+    topic: whether a charging light comes on
+    text: Is there a light on the charger, or next to the charging port, when it is plugged in?
+    options:
+      lit:
+        label: Yes, a light is on
+        because: A charging light comes on.
+        weakens_strong: [outlet_problem]
+        weakens: [charger_fault, charging_cable_fault]
+        supports: [battery_failure, power_circuit_fault]
+      dark:
+        label: There is a light, but it stays off
+        because: The charging light stays off.
+        supports: [outlet_problem, charger_fault, charging_cable_fault, charging_port_fault]
+        weakens: [battery_failure, charge_limit_setting]
+      flickers:
+        label: It flickers or goes on and off
+        because: The charging light goes on and off.
+        supports: [charging_cable_fault, charging_port_fault, charger_fault]
+        weakens: [outlet_problem]
+      no_light:
+        label: My charger and laptop have no such light
+        because: There is no charging light to check.
+    prefill:
+      text:
+        lit: ['\b(?:(?:charg\w+|power|battery|adapt[eo]r)(?:''s)? (?:light|led|indicator|lamp)|(?:light|led|indicator|lamp) (?:on|at|near|of|next to) (?:the |my )?(?:charg\w+|adapt[eo]r|power (?:brick|supply)|brick|plug|cable|port))\b.{0,8}\b(?:is|stays|comes|turns|glows) (?:still |always )?(?:on|lit|green|white|orange|amber|blue)\b(?!.{0,40}\b(?:off|out|then)\b)']
+        dark: ['\b(?:(?:charg\w+|power|battery|adapt[eo]r)(?:''s)? (?:light|led|indicator|lamp)|(?:light|led|indicator|lamp) (?:on|at|near|of|next to) (?:the |my )?(?:charg\w+|adapt[eo]r|power (?:brick|supply)|brick|plug|cable|port))\b.{0,20}\b(?:(?:is|are|stays?|remains?) (?:still )?(?:off|dark|dead|out)|not (?:on|lit)|(?:does|do|did|will) not (?:come|turn|go|light)|never (?:comes|turns|goes|lights))\b']
+        flickers: ['\b(?:(?:charg\w+|power|battery|adapt[eo]r)(?:''s)? (?:light|led|indicator|lamp)|(?:light|led|indicator|lamp) (?:on|at|near|of|next to) (?:the |my )?(?:charg\w+|adapt[eo]r|power (?:brick|supply)|brick|plug|cable|port))\b.{0,20}\b(?:flicker\w*|blink\w*|flash\w*|(?:goes|turns|comes) on and off)\b']
+
+  outlet_check:
+    topic: whether the wall socket works
+    text: Does another appliance work in the same wall socket?
+    help: Try a lamp or a phone charger. Leave out any power strip or extension lead.
+    effort: 2
+    options:
+      works:
+        label: Yes, it works
+        because: Another appliance works in the same socket.
+        rules_out: [outlet_problem]
+      dead:
+        label: No, nothing works there
+        because: Nothing works in that wall socket.
+        supports_strong: [outlet_problem]
+        weakens: [charger_fault, charging_port_fault, battery_failure, power_circuit_fault]
+    prefill:
+      text:
+        works: ['\b(?:socket|outlet)\b(?!.{0,20}\b(?:not|no|never|neither|nor)\b).{0,15}\b(?:works|is working|is fine|is ok)\b']
+
+  other_charger:
+    topic: whether another compatible charger works
+    text: What happens with a different compatible charger?
+    help: >-
+      Use only a charger that the laptop maker lists as compatible, with the same
+      connector and at least the same wattage. Never force a plug.
+    effort: 3
+    unsure_label: I can't test this
+    options:
+      works:
+        label: It works normally with the other charger
+        because: The laptop works normally with a different compatible charger.
+        supports_strong: [charger_fault]
+        supports: [charging_cable_fault]
+        weakens_strong: [charging_port_fault, battery_failure, power_circuit_fault, power_management]
+      same:
+        label: The problem is the same
+        because: The problem stays the same with a different compatible charger.
+        weakens_strong: [charger_fault, charging_cable_fault]
+        supports: [charging_port_fault, battery_failure, power_circuit_fault, power_management]
+    prefill:
+      text:
+        works: ['\b(?:another|different|other|friend.?s|second)\b.{0,15}\bcharger\b.{0,15}\b(?:works|charges|worked|is fine)\b', '\b(?:works|charges|worked)\b.{0,20}\bwith (?:another|a different|my friend.?s) charger\b']
+        same: ['\b(?:tried|tested)\b.{0,20}\b(?:another|different|other|second)\b.{0,10}\bcharger\b.{0,40}\b(?:same|still|no (?:luck|difference|change)|not (?:help|work))\b']
+
+  charger_match:
+    topic: whether the charger matches the laptop
+    text: Is this the charger that came with the laptop, or one with the same wattage?
+    help: The wattage (W) is printed on the charger. The laptop maker's website lists what your model needs.
+    options:
+      original:
+        label: Original, or the same wattage
+        because: The charger matches the wattage the laptop needs.
+        weakens: [charger_fault]
+      weaker:
+        label: Lower wattage, or a phone charger
+        because: The charger supplies less power than the laptop needs.
+        supports_strong: [charger_fault]
+        weakens: [charging_port_fault, battery_failure]
+      unknown_brand:
+        label: An unbranded replacement
+        because: The charger is an unbranded replacement with unverified output.
+        supports: [charger_fault]
+
+  cable_condition:
+    topic: the condition of the charging cable
+    text: Unplug the cable and look along its length. What do you see?
+    help: Check both ends, where cables usually bend and wear.
+    options:
+      fine:
+        label: It looks fine
+        because: The charging cable shows no visible damage.
+        weakens: [charging_cable_fault]
+      worn:
+        label: Kinks, a loose end or worn covering, but no bare wire
+        because: The charging cable is visibly worn or loose at one end.
+        supports_strong: [charging_cable_fault]
+      position:
+        label: Charging depends on how the cable lies
+        because: Charging depends on how the cable lies.
+        supports_strong: [charging_cable_fault]
+        supports: [charging_port_fault]
+
+  plug_fit:
+    topic: how firmly the charging plug fits
+    text: How does the charging plug sit in the laptop?
+    options:
+      firm:
+        label: Firm, as it always did
+        because: The charging plug sits firmly in the port.
+        weakens_strong: [charging_port_fault]
+      loose:
+        label: Loose or wobbly
+        because: The charging plug sits loosely in the port.
+        supports_strong: [charging_port_fault]
+      cuts_out:
+        label: Charging cuts out when the plug moves
+        because: Charging cuts out when the plug moves in the port.
+        supports_strong: [charging_port_fault]
+        supports: [charging_cable_fault]
+        weakens: [battery_failure, power_management, outlet_problem]
+      damaged:
+        label: The port looks bent, broken or blocked
+        because: The charging port looks bent, broken or blocked.
+        supports_strong: [charging_port_fault]
+    prefill:
+      text:
+        loose: ['\b(?:port|socket|plug|jack)\b.{0,20}\b(?:loose|wobbly|wobbles)\b', '\bloose\b.{0,15}\b(?:port|socket|plug|jack)\b']
+        cuts_out: ['\b(?:only|unless|when)\b.{0,25}\b(?:wiggle|hold|move|push|angle)\b.{0,30}\b(?:plug|cable|charger|cord|it)\b']
+
+  power_reset:
+    topic: whether a power reset helps
+    text: Try a power reset. What happens?
+    help: >-
+      Shut down and unplug the charger. Hold the power button for 20 seconds, let
+      go, plug the charger back in and start the laptop.
+    effort: 2
+    unsure_label: I haven't tried this
+    options:
+      fixed:
+        label: That fixed it
+        because: A power reset cleared the problem.
+        supports_strong: [power_management]
+        weakens_strong: [power_circuit_fault, charging_port_fault, battery_failure]
+        weakens: [charger_fault, memory_fault, display_panel_fault, display_cable_fault, graphics_fault]
+      same:
+        label: No change
+        because: A power reset made no difference.
+        weakens_strong: [power_management]
+        supports: [power_circuit_fault]
+    prefill:
+      text:
+        same: ['\b(?:power|hard) reset\b.{0,30}\b(?:no (?:change|luck|difference)|nothing|same|still|not help)\b']
+
+  charge_ceiling:
+    topic: whether charging stops at a fixed level
+    text: Does the battery always stop at the same level, such as 60% or 80%?
+    options:
+      "yes":
+        label: Yes, at the same level
+        because: Charging always stops at the same level.
+        supports_strong: [charge_limit_setting]
+        weakens: [charger_fault, charging_port_fault, charging_cable_fault, power_circuit_fault, outlet_problem]
+      "no":
+        label: No, or it does not charge at all
+        because: Charging does not stop at one fixed level.
+        rules_out: [charge_limit_setting]
+    prefill:
+      text:
+        "yes": ['\b(?:stops?|stuck|stays?|only charges?|not (?:go|charge))\b.{0,25}\b(?:55|60|80|85)\s?(?:%|percent)']
+
+  runs_plugged_in:
+    topic: whether the laptop runs on mains power
+    text: Does the laptop run while plugged in, even though it does not charge?
+    options:
+      "yes":
+        label: Yes, it runs while plugged in
+        because: The laptop runs on mains power even though it does not charge.
+        supports_strong: [battery_failure]
+        weakens_strong: [charger_fault, outlet_problem, charging_cable_fault]
+        weakens: [charging_port_fault]
+      "no":
+        label: No, it only runs on remaining battery, or not at all
+        because: The laptop does not run on mains power.
+        supports: [charger_fault, charging_cable_fault, charging_port_fault, power_circuit_fault, outlet_problem]
+        weakens: [battery_failure, charge_limit_setting]
+    prefill:
+      text:
+        "yes": ['\b(?:works?|runs?|fine|on)\b.{0,20}\b(?:only )?(?:when|while) (?:it.?s |it is )?plugged in\b', '\bplugged in,? not charging\b']
+
+  power_source_change:
+    topic: whether it differs on battery and on the charger
+    text: Is there a difference between running on battery and running on the charger?
+    effort: 2
+    options:
+      only_battery:
+        label: It fails only on battery
+        because: The laptop loses power only when it runs on battery.
+        supports_strong: [battery_failure]
+        weakens: [charger_fault, cooling_problem, memory_fault, power_circuit_fault]
+      only_charger:
+        label: It fails only on the charger
+        because: The laptop loses power only when the charger is connected.
+        supports_strong: [charger_fault]
+        weakens: [battery_failure, cooling_problem, memory_fault]
+      both:
+        label: It fails either way
+        because: The laptop loses power on battery and on the charger.
+        weakens: [battery_failure, charger_fault]
+        supports: [cooling_problem, memory_fault, power_circuit_fault]
+
+  shutdown_when:
+    topic: when the shutdowns happen
+    text: When does it usually shut down?
+    options:
+      heavy_use:
+        label: During games, video or other heavy work
+        because: Shutdowns happen during heavy work.
+        supports_strong: [cooling_problem]
+        supports: [battery_failure]
+      on_battery:
+        label: On battery, even with charge left
+        because: Shutdowns happen on battery with charge left.
+        supports_strong: [battery_failure]
+        weakens: [cooling_problem, driver_fault, memory_fault]
+      on_charger:
+        label: Mostly while the charger is connected
+        because: Shutdowns happen mostly while the charger is connected.
+        supports: [charger_fault, power_circuit_fault]
+        weakens: [battery_failure]
+      any_time:
+        label: At any time, even when idle
+        because: Shutdowns happen at any time, even when the laptop is idle.
+        supports: [driver_fault, memory_fault, power_circuit_fault]
+        weakens: [cooling_problem]
+    prefill:
+      text:
+        heavy_use: ['\b(?:when|while|during|whenever)\b.{0,20}\b(?:gaming|games?|rendering|video (?:calls?|editing)|heavy (?:work|use|load))\b']
+        on_battery: ['\b(?:only|always|whenever)\b.{0,20}\bon battery\b']
+
+  # Battery
+
+  battery_health:
+    topic: what the battery health report shows
+    text: What does the battery health report say?
+    help: >-
+      Windows: open Terminal, run "powercfg /batteryreport", open the file it names,
+      then compare full charge capacity with design capacity. Mac: System Settings,
+      Battery, Battery Health.
+    effort: 2
+    options:
+      good:
+        label: Healthy, or 80% of design capacity or more
+        because: The battery report shows good health.
+        weakens_strong: [battery_failure]
+        supports: [battery_gauge_drift, power_management]
+      worn:
+        label: Below 80% of design capacity
+        because: The battery report shows less than 80% of the original capacity.
+        supports_strong: [battery_failure]
+        weakens: [background_load, power_management]
+      service:
+        label: It says service or replace
+        because: The system says the battery needs service.
+        supports_strong: [battery_failure]
+        weakens: [background_load, battery_gauge_drift, power_management]
+
+  battery_jump:
+    topic: whether the battery level jumps
+    text: Does the battery level jump, or does the laptop die with charge still showing?
+    options:
+      "yes":
+        label: Yes
+        because: The battery level jumps, or the laptop dies with charge still showing.
+        supports: [battery_failure, battery_gauge_drift]
+      "no":
+        label: No, it falls steadily
+        because: The battery level falls steadily.
+        weakens: [battery_failure, battery_gauge_drift]
+        supports: [background_load]
+    prefill:
+      text:
+        "yes":
+          - '\b(?:dies|died|shuts? (?:down|off)|turns off|switches off)\b.{0,20}\bat (?:about |around )?[2-9]\d\s?(?:%|percent)'
+          - '\bjumps?\b.{0,25}\b\d+\s?(?:%|percent)'
+
+  drain_when:
+    topic: when the battery drains
+    text: When does the battery drain fastest?
+    options:
+      in_use:
+        label: While I am using it
+        because: The battery drains fastest during use.
+        supports: [background_load]
+        weakens: [power_management]
+      asleep:
+        label: While it is asleep or closed
+        because: The battery drains while the laptop is asleep.
+        supports_strong: [power_management]
+        weakens: [background_load]
+      always:
+        label: All the time, whatever I do
+        because: The battery drains whatever the laptop is doing.
+        supports: [battery_failure]
+    prefill:
+      text:
+        asleep: ['\b(?:drains?|drained|empty|flat|loses?)\b.{0,30}\b(?:asleep|sleep mode|in sleep|standby|overnight|lid closed)\b']
+
+  gauge_reset:
+    topic: whether one full charge and discharge steadies the reading
+    text: Did the reading settle after one full charge and one full discharge?
+    help: Charge to 100%, use it on battery until it sleeps by itself, then charge to 100% again.
+    effort: 3
+    unsure_label: I haven't tried this
+    options:
+      fixed:
+        label: Yes, it is steady now
+        because: The reading became steady after one full charge and discharge.
+        supports_strong: [battery_gauge_drift]
+        weakens_strong: [battery_failure]
+      same:
+        label: No, it still jumps
+        because: The reading still jumps after one full charge and discharge.
+        weakens_strong: [battery_gauge_drift]
+        supports_strong: [battery_failure]
+
+  # Heat
+
+  heat_level:
+    topic: how hot the laptop gets
+    text: How hot does the laptop get?
+    help: Touch the underside briefly with the back of your hand.
+    options:
+      normal:
+        label: Slightly warm
+        because: The laptop gets only slightly warm.
+        weakens_strong: [cooling_problem]
+        weakens: [battery_failure, charger_fault]
+      hot:
+        label: Hot, but I can keep my hand on it
+        because: The laptop gets hot, though not too hot to touch.
+        supports: [cooling_problem, background_load]
+      too_hot:
+        label: Too hot to keep my hand on it
+        because: The laptop gets too hot to touch.
+        supports_strong: [cooling_problem]
+
+  heat_where:
+    topic: where the heat is
+    text: Where is the heat strongest?
+    options:
+      vents:
+        label: Near the vents or above the keyboard
+        because: The heat is strongest near the vents.
+        supports_strong: [cooling_problem]
+        weakens: [battery_failure, charger_fault]
+      palm_rest:
+        label: Under the palm rest or trackpad
+        because: The heat is strongest around the battery area.
+        supports_strong: [battery_failure]
+        weakens: [cooling_problem]
+      charger:
+        label: On the charger itself
+        because: The charger itself gets hot.
+        supports_strong: [charger_fault]
+        weakens: [cooling_problem, background_load]
+      everywhere:
+        label: All over
+        because: The whole laptop gets hot.
+        supports: [cooling_problem, background_load]
+
+  vents_blocked:
+    topic: whether the vents are clear
+    text: Are the vents dusty, or do you use the laptop on a bed, sofa or cushion?
+    options:
+      "yes":
+        label: Yes
+        because: The vents are dusty or often covered.
+        supports_strong: [cooling_problem]
+      "no":
+        label: No, the vents are clean and clear
+        because: The vents are clean and clear.
+        weakens: [cooling_problem]
+    prefill:
+      text:
+        "yes":
+          - '\b(?:use|using|work|play|watch)\b.{0,25}\b(?:on|in) (?:my |the |a )?(?:bed|sofa|couch|pillow|blanket|cushion)\b'
+          - '\bvents?\b(?!.{0,15}\b(?:not|no|never|neither|nor)\b).{0,20}\b(?:dusty|blocked|clogged|dust)\b'
+
+  fan_behaviour:
+    topic: how the fan behaves
+    text: How does the fan sound?
+    options:
+      normal:
+        label: Normal
+        because: The fan sounds normal.
+        weakens: [cooling_problem]
+      loud:
+        label: Loud nearly all the time
+        because: The fan is loud nearly all the time.
+        supports: [cooling_problem, background_load, malware]
+      silent_hot:
+        label: Silent, even when the laptop is hot
+        because: The fan stays silent even when the laptop is hot.
+        supports_strong: [cooling_problem]
+      grinding:
+        label: Grinding or rattling
+        because: The fan grinds or rattles.
+        supports_strong: [cooling_problem]
+        weakens: [background_load, malware]
+      no_fan:
+        label: This model has no fan
+        because: This model has no fan.
+    prefill:
+      text:
+        loud:
+          - '\bfans?\b(?!.{0,20}\b(?:not|no|never|neither|nor)\b).{0,25}\b(?:loud|noisy|full speed|full blast)\b'
+          - '\b(?:loud|noisy) fans?\b'
+        silent_hot: ['\bfans?\b.{0,15}\b(?:(?:does|do|is) not (?:spin\w*|turn\w*|run\w*|work\w*|start\w*|com\w+ on)|never (?:spins|runs|starts|comes on)|(?:has )?stopped (?:spinning|working))\b']
+        grinding:
+          - '\bfans?\b.{0,25}\b(?:grind\w*|rattl\w*|scrap(?:es|ing))\b'
+          - '\b(?:grinding|rattling|scraping)\b.{0,20}\bfans?\b'
+
+  # Performance
+
+  load_check:
+    topic: what is using the laptop's resources
+    text: When the problem happens, what is close to 100%?
+    help: Open Task Manager (Ctrl+Shift+Esc) or, on a Mac, Activity Monitor.
+    effort: 2
+    options:
+      processor:
+        label: Processor (CPU)
+        because: The processor is close to its limit when the problem happens.
+        supports_strong: [background_load]
+        supports: [malware]
+        weakens: [slow_drive, insufficient_memory]
+      memory:
+        label: Memory (RAM)
+        because: Memory is close to full when the problem happens.
+        supports_strong: [insufficient_memory]
+        supports: [background_load]
+        weakens: [slow_drive]
+      disk:
+        label: Disk
+        because: The disk is close to its limit when the problem happens.
+        supports_strong: [slow_drive]
+        supports: [drive_failing]
+        weakens: [insufficient_memory]
+      nothing:
+        label: Nothing is close to 100%
+        because: Nothing is near its limit when the problem happens.
+        weakens_strong: [background_load, insufficient_memory]
+        weakens: [malware, slow_drive]
+        supports: [cooling_problem, driver_fault, os_corruption, battery_failure, keyboard_settings]
+    prefill:
+      text:
+        processor: ['\b(?:cpu|processor)\b.{0,20}\b(?:100|9\d)\s?(?:%|percent)']
+        memory: ['\b(?:memory|ram)\b.{0,20}\b(?:100|9\d)\s?(?:%|percent)']
+        disk: ['\bdisk\b.{0,20}\b(?:100|9\d)\s?(?:%|percent)']
+
+  storage_space:
+    topic: how much storage is free
+    text: How much of the main drive is free?
+    help: "Windows: Settings, System, Storage. Mac: System Settings, General, Storage."
+    options:
+      low:
+        label: Less than 10%
+        because: Less than 10% of the main drive is free.
+        supports_strong: [storage_full]
+      some:
+        label: Between 10% and 20%
+        because: Between 10% and 20% of the main drive is free.
+        weakens: [storage_full]
+      plenty:
+        label: More than 20%
+        because: More than 20% of the main drive is free.
+        rules_out: [storage_full]
+    prefill:
+      text:
+        low: ['\b(?:storage|disk|drive|ssd|hard drive)\b.{0,20}\b(?:almost |nearly )?full\b', '\b(?:low|out of|no)\b.{0,8}\b(?:storage|disk space)\b']
+
+  drive_type:
+    topic: whether the main drive is a hard disk or an SSD
+    text: Is the main drive a hard disk or an SSD?
+    help: "Windows: Task Manager, Performance, Disk. Every recent Mac has an SSD."
+    options:
+      hdd:
+        label: Hard disk (HDD)
+        because: The main drive is a hard disk.
+        supports_strong: [slow_drive]
+      ssd:
+        label: Solid-state drive (SSD)
+        because: The main drive is an SSD.
+        rules_out: [slow_drive]
+    prefill:
+      spec:
+        key: storage_type
+        values: {Hard disk: hdd, SSD: ssd}
+
+  memory_amount:
+    topic: how much memory is installed
+    text: How much memory (RAM) does the laptop have?
+    options:
+      low:
+        label: 4 GB or less
+        because: The laptop has 4 GB of memory or less.
+        supports_strong: [insufficient_memory]
+      medium:
+        label: 5 to 8 GB
+        because: The laptop has 5 to 8 GB of memory.
+        supports: [insufficient_memory]
+      high:
+        label: More than 8 GB
+        because: The laptop has more than 8 GB of memory.
+        weakens: [insufficient_memory]
+    prefill:
+      spec:
+        key: ram_gb
+        ranges: [[4, low], [8, medium], [null, high]]
+
+  slow_since:
+    topic: how the problem developed
+    text: How did it start?
+    options:
+      gradual:
+        label: Slowly, over months
+        because: The problem grew slowly over months.
+        supports: [storage_full, background_load, insufficient_memory, slow_drive, cooling_problem]
+        weakens: [os_corruption]
+      sudden:
+        label: Suddenly
+        because: The problem started suddenly.
+        supports: [malware, drive_failing, os_corruption, driver_fault]
+        weakens: [insufficient_memory, slow_drive]
+      always:
+        label: It has always been like this
+        because: The laptop has behaved this way since it was new.
+        supports: [insufficient_memory, slow_drive]
+        weakens: [drive_failing, malware, storage_full, os_corruption]
+    prefill:
+      text:
+        gradual: ['\b(?:gradually|slower and slower|getting slower|got slower over)\b']
+        sudden: ['\b(?:all of a sudden|out of nowhere|overnight|from one day to the next)\b']
+        always:
+          - '\balways been (?:slow|like this|this way|this slow)\b'
+          - '\bsince (?:i bought it|it was new|day one|the first day)\b'
+
+  drive_warning:
+    topic: whether the drive shows signs of failing
+    text: Have you noticed clicking sounds, disk errors or files that vanish or will not open?
+    options:
+      "yes":
+        label: Yes, at least one of these
+        because: The drive clicks, reports errors or loses files.
+        supports_strong: [drive_failing]
+      "no":
+        label: No
+        because: There are no clicking sounds, disk errors or missing files.
+        weakens: [drive_failing]
+    prefill:
+      text:
+        "yes": ['\b(?:clicking|disk error|smart (?:error|failure|status)|bad sectors?)\b']
+
+  security_scan:
+    topic: what a security scan finds
+    text: What did a full security scan find?
+    help: "Windows: Windows Security, Virus & threat protection, Scan options, Full scan."
+    effort: 3
+    unsure_label: I haven't run one
+    options:
+      found:
+        label: It found something
+        because: A security scan found harmful software.
+        supports_strong: [malware]
+      clean:
+        label: Nothing
+        because: A full security scan found nothing.
+        weakens_strong: [malware]
+
+  one_or_many_apps:
+    topic: whether one app or many are affected
+    text: Does it happen in one app or in many?
+    options:
+      one:
+        label: Mostly in one app
+        because: The problem appears mostly in one app.
+        supports_strong: [app_fault]
+        weakens: [memory_fault, drive_failing, os_corruption, insufficient_memory, slow_drive]
+      many:
+        label: In many apps
+        because: The problem appears in many apps.
+        weakens_strong: [app_fault]
+        supports: [insufficient_memory, os_corruption, background_load, memory_fault]
+    prefill:
+      text:
+        many: ['\b(?:every|all|any|different|many) (?:apps?|programs?|games?)\b.{0,20}\b(?:crash\w*|freez\w*|hang\w*|stop\w*|close)\b']
+
+  startup_apps:
+    topic: how many apps start by themselves
+    text: How many apps start by themselves when you log in?
+    help: "Windows: Task Manager, Startup apps. Mac: System Settings, General, Login Items."
+    effort: 2
+    options:
+      few:
+        label: Five or fewer
+        because: Only a few apps start automatically.
+        weakens: [background_load]
+      many:
+        label: More than five
+        because: Many apps start automatically.
+        supports_strong: [background_load]
+
+  memory_test:
+    topic: what a memory test shows
+    text: What did the built-in memory test report?
+    help: >-
+      Windows: search for "Windows Memory Diagnostic". Mac: start Apple Diagnostics.
+      The laptop restarts, and the test takes several minutes.
+    effort: 3
+    unsure_label: I haven't run one
+    options:
+      errors:
+        label: It found errors
+        because: The memory test found errors.
+        supports_strong: [memory_fault]
+      passed:
+        label: No errors
+        because: The memory test found no errors.
+        weakens_strong: [memory_fault]
+
+  # Display
+
+  external_display:
+    topic: whether an external monitor shows a picture
+    text: Connect a monitor or TV. Does it show a normal picture?
+    effort: 3
+    unsure_label: I can't test this
+    options:
+      normal:
+        label: Yes, the picture is normal
+        because: An external monitor shows a normal picture.
+        supports_strong: [display_panel_fault]
+        supports: [display_cable_fault]
+        weakens_strong: [graphics_fault, memory_fault, power_circuit_fault]
+        weakens: [driver_fault, power_management]
+      same_fault:
+        label: It shows the same fault
+        because: An external monitor shows the same fault.
+        supports_strong: [graphics_fault]
+        supports: [driver_fault]
+        weakens_strong: [display_panel_fault, display_cable_fault]
+      nothing:
+        label: It shows nothing
+        because: An external monitor shows nothing either.
+        supports: [graphics_fault, memory_fault, power_circuit_fault, power_management]
+        weakens: [display_panel_fault, display_cable_fault]
+    prefill:
+      text:
+        normal: ['\b(?:external|hdmi|second|another)\b.{0,15}\b(?:monitor|display|screen|tv)\b.{0,20}\b(?:works|fine|normal|ok)\b']
+
+  faint_image:
+    topic: whether a faint picture is visible
+    text: Shine a torch at the black screen at an angle. Can you see a faint picture?
+    effort: 2
+    options:
+      "yes":
+        label: Yes, faintly
+        because: A faint picture is visible, so the screen's lighting has failed and not the image.
+        supports_strong: [display_panel_fault]
+        supports: [display_cable_fault]
+        weakens_strong: [graphics_fault, driver_fault, memory_fault, power_management]
+      "no":
+        label: No, nothing
+        because: No faint picture is visible on the black screen.
+        weakens: [display_panel_fault]
+
+  screen_marks:
+    topic: whether the screen has visible damage
+    text: Are there cracks, dark blotches or pressure marks on the screen?
+    options:
+      "yes":
+        label: Yes
+        because: The screen has visible cracks, blotches or pressure marks.
+        supports_strong: [display_panel_fault]
+      "no":
+        label: No
+        because: The screen has no visible damage.
+        weakens: [display_panel_fault]
+    prefill:
+      text:
+        "yes": ['\b(?:crack(?:s|ed)?|shatter(?:ed)?|smashed)\b.{0,15}\b(?:screen|display|glass)\b', '\b(?:screen|display|glass)\b.{0,15}\b(?:crack(?:s|ed)?|shatter(?:ed)?|smashed)\b']
+
+  lid_angle:
+    topic: whether the picture changes with the lid angle
+    text: Does the picture change when you move the lid slowly?
+    options:
+      "yes":
+        label: Yes, it changes or comes and goes
+        because: The picture changes when the lid moves.
+        supports_strong: [display_cable_fault]
+        supports: [hinge_fault]
+        weakens_strong: [driver_fault]
+        weakens: [display_panel_fault, graphics_fault]
+      "no":
+        label: No, it stays the same
+        because: The picture stays the same when the lid moves.
+        weakens: [display_cable_fault]
+    prefill:
+      text:
+        "yes": ['\b(?:when|if|depending on)\b.{0,20}\b(?:move|open|tilt|angle|adjust)\w*\b.{0,15}\b(?:lid|screen|display)\b']
+
+  before_system:
+    topic: whether it happens before the system loads
+    text: Do you also see it on the maker's logo, before the operating system loads?
+    effort: 2
+    options:
+      "yes":
+        label: Yes, from the first moment
+        because: The fault shows before the operating system loads.
+        supports: [display_panel_fault, display_cable_fault, graphics_fault]
+        weakens_strong: [driver_fault]
+      "no":
+        label: No, only after it loads
+        because: The fault shows only after the operating system loads.
+        supports_strong: [driver_fault]
+        weakens: [display_panel_fault, display_cable_fault, graphics_fault]
+
+  output_mode:
+    topic: the display mode and monitor input
+    text: Is the monitor on the right input, and the laptop set to extend or duplicate?
+    help: "Windows: press the Windows key and P. Mac: System Settings, Displays."
+    effort: 2
+    options:
+      was_wrong:
+        label: It was wrong, and changing it helped
+        because: Changing the input or display mode helped.
+        supports_strong: [display_output_settings]
+        weakens_strong: [external_link_fault, driver_fault, graphics_fault]
+      correct:
+        label: Both are right
+        because: The monitor input and display mode are right.
+        weakens_strong: [display_output_settings]
+
+  other_link:
+    topic: whether another cable or port works
+    text: What happens with a different cable, adapter or port?
+    effort: 3
+    unsure_label: I can't test this
+    options:
+      works:
+        label: It works
+        because: The monitor works with a different cable, adapter or port.
+        supports_strong: [external_link_fault]
+        weakens_strong: [driver_fault, graphics_fault]
+      same:
+        label: Still not detected
+        because: The monitor is not detected with a different cable, adapter or port.
+        weakens_strong: [external_link_fault]
+        supports: [driver_fault, graphics_fault]
+
+  monitor_elsewhere:
+    topic: whether the monitor works with another device
+    text: Does the same monitor and cable work with another device?
+    effort: 3
+    unsure_label: I can't test this
+    options:
+      works:
+        label: Yes
+        because: The monitor and cable work with another device.
+        weakens_strong: [external_link_fault]
+        supports: [driver_fault, graphics_fault, display_output_settings]
+      fails:
+        label: No
+        because: The monitor and cable fail with another device too.
+        supports_strong: [external_link_fault]
+        weakens_strong: [driver_fault, graphics_fault]
+
+  # Keyboard
+
+  which_keys:
+    topic: which keys are affected
+    text: Which keys are affected?
+    options:
+      single:
+        label: One or two keys
+        because: Only one or two keys are affected.
+        supports: [keyboard_debris, keyboard_hardware]
+        weakens: [driver_fault, keyboard_settings]
+      group:
+        label: A row or a cluster
+        because: A row or cluster of keys is affected.
+        supports_strong: [keyboard_hardware]
+        weakens: [driver_fault, keyboard_settings, keyboard_debris]
+      wrong_letters:
+        label: Keys type the wrong character
+        because: Keys type the wrong character.
+        supports_strong: [keyboard_settings]
+        weakens: [keyboard_debris]
+    prefill:
+      text:
+        single:
+          - '\b(?:one|a single|two) (?:of the )?keys?\b'
+          - '\bthe (?:letter )?[a-z] key\b'
+          - '\b(?:space ?bar|enter key|shift key|backspace(?: key)?)\b.{0,20}\b(?:not|stuck|broken|dead)\b'
+        wrong_letters: ['\b(?:wrong|different|random) (?:letters?|characters?|symbols?)\b']
+
+  sticky_keys:
+    topic: how the affected keys feel
+    text: Do the affected keys feel sticky, gritty or stuck?
+    options:
+      "yes":
+        label: Yes
+        because: The affected keys feel sticky, gritty or stuck.
+        supports_strong: [keyboard_debris]
+        weakens: [driver_fault, keyboard_settings]
+      "no":
+        label: No, they move normally
+        because: The affected keys move normally.
+        weakens: [keyboard_debris]
+    prefill:
+      text:
+        "yes": ['\bkeys?\b.{0,20}\b(?:sticks?|stuck|gritty|sticking)\b']
+
+  external_keyboard:
+    topic: whether an external keyboard works
+    text: Does a USB or Bluetooth keyboard work normally on this laptop?
+    effort: 3
+    unsure_label: I can't test this
+    options:
+      works:
+        label: Yes, it works normally
+        because: An external keyboard works normally.
+        supports: [keyboard_hardware, keyboard_debris]
+        weakens_strong: [keyboard_settings, os_corruption]
+        weakens: [driver_fault, background_load]
+      same:
+        label: No, it has the same problem
+        because: An external keyboard has the same problem.
+        supports: [keyboard_settings, driver_fault, background_load, os_corruption]
+        weakens_strong: [keyboard_hardware, keyboard_debris]
+    prefill:
+      text:
+        works: ['\b(?:external|usb|bluetooth|another|different) keyboard\b(?!.{0,25}\b(?:(?:not|no|never|neither|nor)|same|also|either)\b).{0,15}\b(?:works?|worked|fine|ok)\b']
+        same: ['\b(?:external|usb|bluetooth|another|different) keyboard\b.{0,25}\b(?:same (?:problem|issue|thing)|(?:does|do) not work either)\b']
+
+  filter_keys:
+    topic: whether an accessibility setting slows the keys
+    text: Are Filter Keys, Slow Keys or Sticky Keys switched on?
+    help: "Windows: Settings, Accessibility, Keyboard. Mac: System Settings, Accessibility, Keyboard."
+    effort: 2
+    options:
+      "on":
+        label: Yes, at least one was on
+        because: An accessibility setting was changing how keys respond.
+        supports_strong: [keyboard_settings]
+        weakens: [keyboard_hardware, driver_fault]
+      "off":
+        label: No, all are off
+        because: No accessibility setting is changing how keys respond.
+        weakens_strong: [keyboard_settings]
+
+  keys_before_system:
+    topic: whether the keys work before the system loads
+    text: Do the keys work in the maker's start-up menu, before the operating system loads?
+    help: Press the maker's setup key at start-up, often F2, F12, Esc or Del, then try the arrow keys. Leave without saving.
+    effort: 2
+    options:
+      works:
+        label: Yes, they work there
+        because: The keys work before the operating system loads.
+        supports_strong: [driver_fault]
+        supports: [keyboard_settings, os_corruption]
+        weakens_strong: [keyboard_hardware]
+      fails:
+        label: No, they fail there too
+        because: The keys fail even before the operating system loads.
+        supports_strong: [keyboard_hardware]
+        weakens_strong: [driver_fault, keyboard_settings, os_corruption]
+
+  power_reset_keyboard:
+    topic: whether a power reset brings the keyboard back
+    text: Try a power reset. Does the keyboard come back?
+    help: Shut down, unplug the charger, hold the power button for 20 seconds, then start normally.
+    effort: 2
+    unsure_label: I haven't tried this
+    options:
+      fixed:
+        label: Yes
+        because: A power reset brought the keyboard back.
+        supports_strong: [driver_fault]
+        weakens_strong: [keyboard_hardware, power_circuit_fault]
+      same:
+        label: No change
+        because: A power reset did not bring the keyboard back.
+        supports: [keyboard_hardware, power_circuit_fault]
+
+  # Connectivity
+
+  other_devices_wifi:
+    topic: whether other devices stay connected
+    text: Do other devices work normally on the same Wi-Fi?
+    options:
+      fine:
+        label: Yes, only this laptop has the problem
+        because: Other devices work normally on the same Wi-Fi.
+        weakens_strong: [router_fault]
+        supports: [wireless_settings, driver_fault, wireless_hardware_fault]
+      same:
+        label: No, they have it too
+        because: Other devices have the same Wi-Fi problem.
+        supports_strong: [router_fault]
+        weakens_strong: [driver_fault, wireless_hardware_fault, wireless_settings]
+    prefill:
+      text:
+        fine: ['\b(?:other devices|phone|tablet|everyone else|other laptops?)\b.{0,25}\b(?:fine|works?|normal(?:ly)?|connects?|no problem)\b']
+
+  wifi_switch:
+    topic: whether Wi-Fi can be switched on
+    text: What do the laptop's Wi-Fi settings show?
+    options:
+      was_off:
+        label: Wi-Fi was off, or aeroplane mode was on
+        because: Wi-Fi was switched off, or aeroplane mode was on.
+        supports_strong: [wireless_settings]
+        weakens: [driver_fault, wireless_hardware_fault, router_fault]
+      missing:
+        label: There is no Wi-Fi option at all
+        because: The Wi-Fi option is missing from the settings.
+        supports_strong: [driver_fault]
+        supports: [wireless_hardware_fault]
+        weakens_strong: [router_fault, wireless_settings]
+      no_networks:
+        label: Wi-Fi is on but finds no networks
+        because: Wi-Fi is on but finds no networks.
+        supports: [wireless_hardware_fault, driver_fault]
+        weakens: [router_fault]
+      cannot_join:
+        label: It sees my network but cannot join it
+        because: The laptop sees the network but cannot join it.
+        supports: [wireless_settings, router_fault]
+        weakens_strong: [wireless_hardware_fault]
+    prefill:
+      text:
+        missing:
+          - '\b(?:no|missing) wi-?fi (?:option|icon|button|setting|adapter)\b'
+          - '\bwi-?fi (?:option|icon|button|setting|adapter)\b.{0,20}\b(?:missing|gone|disappeared|vanished|gr[ae]yed out)\b'
+        no_networks:
+          - '\bno (?:wi-?fi )?networks?\b.{0,15}\b(?:found|available|listed|show)'
+          - '\b(?:does not|can not) (?:find|see|detect) any (?:wi-?fi )?networks?\b'
+        cannot_join: ['\b(?:sees|shows|finds)\b.{0,15}\b(?:network|wi-?fi|router)\b.{0,30}\b(?:can not|will not|does not|fails to) (?:connect|join)\b']
+
+  other_network:
+    topic: whether it happens on another network
+    text: Does it also happen on another network, such as a phone hotspot?
+    effort: 2
+    options:
+      "yes":
+        label: Yes, there too
+        because: The problem also happens on another network.
+        weakens_strong: [router_fault]
+        supports: [driver_fault, wireless_hardware_fault, wireless_settings]
+      "no":
+        label: No, the other network works
+        because: The laptop works normally on another network.
+        supports_strong: [router_fault]
+        weakens_strong: [wireless_hardware_fault, driver_fault]
+    prefill:
+      text:
+        "yes": ['\b(?:hotspot|(?:another|other|different) (?:network|wi-?fi))\b.{0,20}\b(?:same (?:problem|issue|thing)|as well|too)\b']
+        "no": ['\b(?:hotspot|(?:another|other|different) (?:network|wi-?fi))\b(?!.{0,25}\b(?:(?:not|no|never|neither|nor)|same|also)\b).{0,15}\b(?:works|is fine|fine|no problem)\b']
+
+  near_router:
+    topic: whether it improves close to the router
+    text: Is it better close to the router?
+    effort: 2
+    options:
+      "yes":
+        label: Yes, much better
+        because: The connection is much better close to the router.
+        supports: [router_fault, wireless_hardware_fault]
+        weakens: [driver_fault, wireless_settings]
+      "no":
+        label: No difference
+        because: Distance to the router makes no difference.
+        supports: [driver_fault, wireless_settings]
+        weakens: [wireless_hardware_fault]
+    prefill:
+      text:
+        "yes":
+          - '\b(?:better|fine|works|faster)\b.{0,20}\b(?:near|next to|close to|beside) (?:the |my )?router\b'
+          - '\b(?:near|next to|close to|beside) (?:the |my )?router\b(?!.{0,30}\b(?:(?:not|no|never|neither|nor)|same|still|also)\b).{0,20}\b(?:better|fine|works|faster)\b'
+        "no": ['\b(?:even|also|still)\b.{0,15}\b(?:near|next to|close to|beside) (?:the |my )?router\b']
+
+  drops_when:
+    topic: when the connection drops
+    text: When does the connection drop?
+    options:
+      after_sleep:
+        label: After sleep, or when idle
+        because: The connection drops after sleep or when the laptop is idle.
+        supports_strong: [wireless_settings]
+        supports: [driver_fault]
+        weakens: [router_fault, wireless_hardware_fault]
+      moving:
+        label: When I move the laptop or its lid
+        because: The connection drops when the laptop or its lid moves.
+        supports_strong: [wireless_hardware_fault]
+        weakens: [wireless_settings, driver_fault]
+      any_time:
+        label: At any time
+        because: The connection drops at any time.
+        supports: [router_fault, driver_fault]
+    prefill:
+      text:
+        after_sleep:
+          - '\bafter\b.{0,15}\b(?:sleep|sleeping|waking|standby)\b'
+          - '\bwhen it wakes up\b'
+        moving: ['\bwhen(?:ever)? i move\b']
+
+  usb_adapter:
+    topic: whether a USB wireless adapter works
+    text: Does a USB Wi-Fi adapter work on this laptop?
+    effort: 3
+    unsure_label: I can't test this
+    options:
+      works:
+        label: Yes
+        because: A USB Wi-Fi adapter works on this laptop.
+        supports: [wireless_hardware_fault, driver_fault]
+        weakens_strong: [router_fault, wireless_settings]
+      same:
+        label: No, same problem
+        because: A USB Wi-Fi adapter has the same problem.
+        weakens_strong: [wireless_hardware_fault]
+        supports: [router_fault, wireless_settings]
+
+  bluetooth_switch:
+    topic: whether Bluetooth can be switched on
+    text: What do the laptop's Bluetooth settings show?
+    options:
+      was_off:
+        label: It was off
+        because: Bluetooth was switched off.
+        supports_strong: [wireless_settings]
+        weakens: [driver_fault, wireless_hardware_fault, accessory_fault]
+      missing:
+        label: There is no Bluetooth option
+        because: The Bluetooth option is missing from the settings.
+        supports_strong: [driver_fault]
+        supports: [wireless_hardware_fault]
+        weakens_strong: [accessory_fault, wireless_settings]
+      is_on:
+        label: It is on
+        because: Bluetooth is switched on.
+        weakens: [wireless_hardware_fault]
+        supports: [accessory_fault, wireless_settings]
+
+  accessory_elsewhere:
+    topic: whether the accessory works with another device
+    text: Does the accessory connect to another phone or computer?
+    effort: 2
+    options:
+      "yes":
+        label: Yes
+        because: The accessory connects to another device.
+        weakens_strong: [accessory_fault]
+        supports: [wireless_settings, driver_fault, wireless_hardware_fault]
+      "no":
+        label: No
+        because: The accessory does not connect to any other device either.
+        supports_strong: [accessory_fault]
+        weakens_strong: [wireless_settings, driver_fault, wireless_hardware_fault]
+
+  pair_again:
+    topic: whether pairing again helps
+    text: Forget the accessory in the Bluetooth settings, then pair it again. Does that help?
+    effort: 2
+    unsure_label: I haven't tried this
+    options:
+      fixed:
+        label: Yes, it works now
+        because: Pairing the accessory again fixed the connection.
+        supports_strong: [wireless_settings]
+        weakens_strong: [driver_fault, wireless_hardware_fault, accessory_fault]
+      same:
+        label: No change
+        because: Pairing the accessory again made no difference.
+        weakens: [wireless_settings]
+        supports: [driver_fault, wireless_hardware_fault]
+
+  # Audio
+
+  output_device:
+    topic: which sound output is selected
+    text: Is the right speaker selected, with the volume up and not muted?
+    help: Select the speaker icon and check which device it plays through.
+    options:
+      was_wrong:
+        label: It was wrong, and changing it helped
+        because: Choosing the right output or raising the volume helped.
+        supports_strong: [audio_settings]
+        weakens_strong: [driver_fault, speaker_fault]
+      correct:
+        label: Yes, all of that is right
+        because: The right speaker is selected and the volume is up.
+        weakens_strong: [audio_settings]
+      no_device:
+        label: No sound device is listed
+        because: The system lists no sound device.
+        supports_strong: [driver_fault]
+        weakens: [audio_settings]
+
+  headphones:
+    topic: whether headphones play sound
+    text: Do you hear sound through headphones?
+    effort: 2
+    options:
+      "yes":
+        label: Yes
+        because: Sound plays through headphones.
+        supports_strong: [speaker_fault]
+        weakens_strong: [driver_fault]
+      "no":
+        label: No
+        because: There is no sound through headphones either.
+        supports: [driver_fault, audio_settings]
+        weakens_strong: [speaker_fault]
+    prefill:
+      text:
+        "yes":
+          - '\b(?:headphones?|earphones?|earbuds?|headset)\b(?!.{0,20}\b(?:(?:not|no|never|neither|nor)|either|also)\b).{0,15}\b(?:works?|fine|ok|clear|normal)\b'
+          - '(?<!not )\b(?:works|fine|ok|hear (?:it|sound|music))\b.{0,10}\b(?:with|through|in|via|over) (?:my |the )?(?:headphones?|earphones?|earbuds?|headset)\b'
+        "no":
+          - '\b(?:no sound|nothing|silent)\b.{0,15}\b(?:with|through|from|in|via|over) (?:my |the )?(?:headphones?|earphones?|earbuds?|headset)\b'
+          - '\b(?:headphones?|earphones?|earbuds?|headset)\b.{0,15}\b(?:do not work either|silent too|no sound either)\b'
+
+  sound_before_system:
+    topic: whether the maker's own sound test works
+    text: Does the maker's built-in hardware test play a sound?
+    help: Many makers offer this at start-up, often under F12, F2 or Esc.
+    effort: 3
+    unsure_label: I can't test this
+    options:
+      "yes":
+        label: Yes
+        because: The maker's hardware test plays a sound.
+        weakens_strong: [speaker_fault]
+        supports: [driver_fault, audio_settings]
+      "no":
+        label: No
+        because: The maker's hardware test plays no sound.
+        supports_strong: [speaker_fault]
+        weakens: [driver_fault, audio_settings]
+
+  headphones_clean:
+    topic: whether headphones sound clean
+    text: Does the same audio sound clean through headphones?
+    effort: 2
+    options:
+      "yes":
+        label: Yes, clean
+        because: The same audio sounds clean through headphones.
+        supports_strong: [speaker_fault]
+        weakens: [driver_fault, audio_settings, app_fault]
+      "no":
+        label: No, distorted there too
+        because: The same audio is distorted through headphones too.
+        supports: [driver_fault, audio_settings, app_fault]
+        weakens_strong: [speaker_fault]
+
+  distortion_when:
+    topic: when the sound distorts
+    text: When does the sound distort?
+    options:
+      loud:
+        label: Only at high volume
+        because: The sound distorts only at high volume.
+        supports: [speaker_fault]
+        weakens: [app_fault]
+      always:
+        label: At any volume
+        because: The sound distorts at any volume.
+        supports: [speaker_fault, driver_fault]
+      one_app:
+        label: Only in one app
+        because: The sound distorts only in one app.
+        supports_strong: [app_fault]
+        weakens_strong: [speaker_fault, driver_fault]
+
+  sound_effects:
+    topic: whether sound effects cause it
+    text: Turn off sound effects or enhancements in the sound settings. Does that help?
+    effort: 2
+    options:
+      "yes":
+        label: Yes
+        because: Turning off sound effects helped.
+        supports_strong: [audio_settings]
+        weakens_strong: [speaker_fault]
+      "no":
+        label: No, or there are none
+        because: Sound effects are not the cause.
+        weakens_strong: [audio_settings]
+
+  mic_permission:
+    topic: whether apps may use the microphone
+    text: Do the privacy settings allow the app to use the microphone, with the right input selected?
+    effort: 2
+    options:
+      was_blocked:
+        label: It was blocked or wrong, and changing it helped
+        because: Allowing the microphone or choosing the right input helped.
+        supports_strong: [audio_settings]
+        weakens_strong: [driver_fault, microphone_fault, app_fault]
+      allowed:
+        label: Yes, both are right
+        because: The app may use the microphone and the right input is selected.
+        weakens_strong: [audio_settings]
+
+  mic_other_app:
+    topic: whether the microphone works in another app
+    text: Does the microphone work in another app, such as a voice recorder?
+    effort: 2
+    options:
+      "yes":
+        label: Yes
+        because: The microphone works in another app.
+        supports_strong: [app_fault]
+        weakens_strong: [microphone_fault, driver_fault]
+      "no":
+        label: No
+        because: The microphone fails in other apps too.
+        weakens_strong: [app_fault]
+        supports: [microphone_fault, driver_fault]
+
+  headset_mic:
+    topic: whether a headset microphone works
+    text: Does a headset microphone work on this laptop?
+    effort: 3
+    unsure_label: I can't test this
+    options:
+      "yes":
+        label: Yes
+        because: A headset microphone works on this laptop.
+        supports_strong: [microphone_fault]
+        weakens: [driver_fault]
+      "no":
+        label: No
+        because: A headset microphone does not work either.
+        weakens_strong: [microphone_fault]
+        supports: [driver_fault, audio_settings]
+
+  # Software
+
+  error_message:
+    topic: what the error message says
+    text: Is there an error message when it happens?
+    options:
+      no_drive:
+        label: It says no boot device, or no operating system
+        because: The error says no boot device or operating system was found.
+        supports_strong: [drive_failing]
+        supports: [os_corruption]
+        weakens: [driver_fault, memory_fault, cooling_problem]
+      repair_loop:
+        label: It keeps trying to repair itself
+        because: The system keeps trying to repair itself.
+        supports_strong: [os_corruption]
+        supports: [drive_failing]
+      code:
+        label: A stop code or crash report
+        because: The system shows a stop code or crash report.
+        supports: [driver_fault, memory_fault]
+        weakens: [battery_failure, charger_fault]
+      none:
+        label: No message, it just stops
+        because: The laptop stops without any message.
+        supports: [cooling_problem, battery_failure, power_circuit_fault]
+        weakens: [driver_fault, os_corruption]
+    prefill:
+      text:
+        no_drive:
+          - '\bno boot(?:able)? (?:device|disk|drive)\b'
+          - '\bno operating system\b'
+          - '\bboot device not found\b'
+        repair_loop:
+          - '\b(?:automatic|startup) repair\b'
+          - '\brepair loop\b'
+        code:
+          - '\bstop code\b'
+          - '\bblue screen\b'
+          - '\bbsod\b'
+          - '\bkernel panic\b'
+
+  safe_mode:
+    topic: whether safe mode is stable
+    text: Does the laptop run normally in safe mode?
+    help: "Windows: hold Shift while you choose Restart, then Troubleshoot, Advanced options, Startup Settings. Mac: hold the power button at start-up, or Shift on older models."
+    effort: 3
+    unsure_label: I haven't tried this
+    options:
+      stable:
+        label: Yes, safe mode is stable
+        because: The laptop runs normally in safe mode.
+        supports_strong: [driver_fault]
+        weakens: [memory_fault, drive_failing, os_corruption, wireless_hardware_fault]
+      same:
+        label: No, same problem
+        because: The problem also happens in safe mode.
+        weakens_strong: [driver_fault]
+        supports: [memory_fault, drive_failing, os_corruption]
+    prefill:
+      text:
+        stable:
+          - '\bsafe mode\b(?!.{0,20}\b(?:(?:not|no|never|neither|nor)|same|also)\b).{0,15}\b(?:works|fine|stable|ok)\b'
+          - '\b(?:works|fine|stable|ok)\b.{0,10}\bin safe mode\b'
+        same: ['\b(?:also|even|still)\b.{0,20}\bin safe mode\b']
+
+  driver_reinstall:
+    topic: whether reinstalling the driver helps
+    text: Did reinstalling the driver, or going back to the earlier one, help?
+    effort: 3
+    unsure_label: I haven't tried this
+    options:
+      fixed:
+        label: Yes
+        because: Changing the driver fixed the problem.
+        supports_strong: [driver_fault]
+        weakens_strong: [os_corruption, wireless_hardware_fault]
+      same:
+        label: No change
+        because: Changing the driver made no difference.
+        weakens: [driver_fault]
+        supports: [os_corruption, wireless_hardware_fault]
+
+  other_system_errors:
+    topic: whether other system features fail
+    text: Do other parts of the system fail too, such as updates or settings?
+    options:
+      "yes":
+        label: Yes
+        because: Other parts of the operating system fail too.
+        supports_strong: [os_corruption]
+      "no":
+        label: No, only this device or feature
+        because: Only one device or feature is affected.
+        supports: [driver_fault, wireless_hardware_fault]
+        weakens: [os_corruption]
+
+  app_reinstall:
+    topic: whether reinstalling the app helps
+    text: Did updating or reinstalling the app help?
+    effort: 2
+    unsure_label: I haven't tried this
+    options:
+      fixed:
+        label: Yes
+        because: Reinstalling the app fixed it.
+        supports_strong: [app_fault]
+        weakens_strong: [os_corruption, memory_fault, drive_failing]
+      same:
+        label: No change
+        because: Reinstalling the app made no difference.
+        weakens: [app_fault]
+        supports: [os_corruption]
+
+  # Physical damage
+
+  hinge_feel:
+    topic: how the hinge moves
+    text: How does the hinge move?
+    options:
+      normal:
+        label: Smoothly, on both sides
+        because: Both hinges move smoothly.
+        weakens_strong: [hinge_fault]
+      loose:
+        label: Loose, or the lid does not stay up
+        because: The hinge is loose, or the lid does not stay up.
+        supports_strong: [hinge_fault]
+      lifts_case:
+        label: The case lifts or cracks when the lid opens
+        because: The case lifts or cracks when the lid opens.
+        supports_strong: [hinge_fault, casing_fault]
+      stiff:
+        label: Very stiff
+        because: The hinge is very stiff.
+        supports: [hinge_fault]
+    prefill:
+      text:
+        loose:
+          - '\bhinges?\b.{0,15}\b(?:loose|wobbly|floppy)\b'
+          - '\b(?:loose|wobbly) hinges?\b'
+          - '\b(?:lid|screen)\b.{0,10}\b(?:does not|will not) stay (?:up|open)\b'
+        stiff: ['\bhinges?\b.{0,15}\b(?:stiff|tight)\b']
+
+  casing_gap:
+    topic: how the casing gap looks
+    text: How does the casing look around the damage?
+    help: Look from the side, with the laptop on a flat table.
+    options:
+      closed:
+        label: Closed, with no gap
+        because: The casing is closed, with no gap.
+        weakens: [casing_fault, battery_failure]
+      gap_flat:
+        label: There is a gap or crack, but the laptop sits flat
+        because: The casing has a gap or crack, but the laptop sits flat.
+        supports_strong: [casing_fault]
+        weakens: [battery_failure]
+      bulging:
+        label: It bulges, or the laptop no longer sits flat
+        because: The casing bulges, or the laptop no longer sits flat.
+        supports_strong: [battery_failure]

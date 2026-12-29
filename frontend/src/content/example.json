@@ -1,0 +1,508 @@
+{
+  "problem": {
+    "description": "My laptop is not charging any more.",
+    "key": "not_charging",
+    "title": "Laptop is not charging",
+    "group": "Charging",
+    "symptoms": [
+      {
+        "label": "Laptop is not charging",
+        "quote": "My laptop is not charging any more"
+      }
+    ],
+    "extraction_method": "rules",
+    "extraction_note": null
+  },
+  "screen": {
+    "key": "safety_screen",
+    "text": "Do you notice any of these right now, or did you at any point since the problem began?",
+    "help": "Look, listen and smell from the outside only. Choose everything that applies.",
+    "kind": "multiple",
+    "options": [
+      {
+        "value": "swollen_battery",
+        "label": "Swelling, or a bulging case or trackpad",
+        "group": null
+      },
+      {
+        "value": "burning_smell",
+        "label": "A burning or chemical smell",
+        "group": null
+      },
+      {
+        "value": "smoke",
+        "label": "Smoke",
+        "group": null
+      },
+      {
+        "value": "sparks",
+        "label": "Sparks, or a shock when touching it",
+        "group": null
+      },
+      {
+        "value": "liquid_damage",
+        "label": "Liquid spilled on it, or it got wet",
+        "group": null
+      },
+      {
+        "value": "melted_cable",
+        "label": "A melted or scorched cable, plug or port",
+        "group": null
+      },
+      {
+        "value": "exposed_electrical",
+        "label": "Bare wires or exposed circuitry",
+        "group": null
+      },
+      {
+        "value": "excessive_heat",
+        "label": "Too hot to keep a hand on",
+        "group": null
+      },
+      {
+        "value": "none",
+        "label": "None of these",
+        "group": null
+      }
+    ],
+    "reason": "Safety comes first. The answer decides whether it is safe to go on.",
+    "values": [],
+    "answer": null,
+    "source": null,
+    "quote": null
+  },
+  "question": {
+    "key": "other_charger",
+    "text": "What happens with a different compatible charger?",
+    "help": "Use only a charger that the laptop maker lists as compatible, with the same connector and at least the same wattage. Never force a plug.",
+    "kind": "single",
+    "options": [
+      {
+        "value": "works",
+        "label": "It works normally with the other charger",
+        "group": null
+      },
+      {
+        "value": "same",
+        "label": "The problem is the same",
+        "group": null
+      },
+      {
+        "value": "unsure",
+        "label": "I can't test this",
+        "group": null
+      }
+    ],
+    "reason": "This helps tell these causes apart: faulty or underpowered charger; main board or power circuit fault; damaged charging cable.",
+    "values": [
+      "works"
+    ],
+    "answer": "It works normally with the other charger",
+    "source": "user",
+    "quote": null
+  },
+  "faults": [
+    {
+      "key": "charger_fault",
+      "name": "Faulty or underpowered charger",
+      "part": "charger",
+      "status": "supported",
+      "explains_problem": true,
+      "evidence": [
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "The charging light stays off.",
+          "source": "answer"
+        },
+        {
+          "direction": "supports",
+          "strength": 2,
+          "statement": "The laptop works normally with a different compatible charger.",
+          "source": "answer"
+        },
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "The laptop does not run on mains power.",
+          "source": "answer"
+        }
+      ],
+      "uncertainties": [],
+      "next_steps": [
+        "Check the charger's label against the wattage the laptop maker specifies.",
+        "Try another compatible charger if you can borrow one.",
+        "Replace the charger with one that matches the laptop maker's voltage, wattage and connector."
+      ],
+      "repair": "Replace the charger with one that matches the laptop maker's voltage, wattage and connector.",
+      "cost": "part"
+    },
+    {
+      "key": "charging_cable_fault",
+      "name": "Damaged charging cable",
+      "part": "charger",
+      "status": "supported",
+      "explains_problem": true,
+      "evidence": [
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "The charging light stays off.",
+          "source": "answer"
+        },
+        {
+          "direction": "weakens",
+          "strength": 1,
+          "statement": "The charging cable shows no visible damage.",
+          "source": "answer"
+        },
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "The laptop works normally with a different compatible charger.",
+          "source": "answer"
+        },
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "The laptop does not run on mains power.",
+          "source": "answer"
+        }
+      ],
+      "uncertainties": [],
+      "next_steps": [
+        "Unplug the cable, then look along its length for kinks, cuts or discolouration.",
+        "If the cable is detachable, try another one rated for the same wattage.",
+        "Replace the cable, or the whole charger if the cable is fixed to it."
+      ],
+      "repair": "Replace the cable, or the whole charger if the cable is fixed to it.",
+      "cost": "part"
+    },
+    {
+      "key": "power_circuit_fault",
+      "name": "Main board or power circuit fault",
+      "part": "mainboard",
+      "status": "possible",
+      "explains_problem": true,
+      "evidence": [
+        {
+          "direction": "weakens",
+          "strength": 2,
+          "statement": "The laptop works normally with a different compatible charger.",
+          "source": "answer"
+        },
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "The laptop does not run on mains power.",
+          "source": "answer"
+        },
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "A power reset made no difference.",
+          "source": "answer"
+        }
+      ],
+      "uncertainties": [
+        "Only an inspection inside the device can confirm this.",
+        "Not known: what happened just before the problem began."
+      ],
+      "next_steps": [
+        "Have a technician test the main board. Ask for a board repair price as well as a board replacement price."
+      ],
+      "repair": "Have a technician test the main board. Ask for a board repair price as well as a board replacement price.",
+      "cost": "service"
+    },
+    {
+      "key": "charging_port_fault",
+      "name": "Charging port problem",
+      "part": "ports",
+      "status": "less_likely",
+      "explains_problem": true,
+      "evidence": [
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "The charging light stays off.",
+          "source": "answer"
+        },
+        {
+          "direction": "weakens",
+          "strength": 2,
+          "statement": "The charging plug sits firmly in the port.",
+          "source": "answer"
+        },
+        {
+          "direction": "weakens",
+          "strength": 2,
+          "statement": "The laptop works normally with a different compatible charger.",
+          "source": "answer"
+        },
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "The laptop does not run on mains power.",
+          "source": "answer"
+        }
+      ],
+      "uncertainties": [
+        "Not known: what happened just before the problem began."
+      ],
+      "next_steps": [],
+      "repair": "Have the charging port cleaned, repaired or replaced.",
+      "cost": "service"
+    },
+    {
+      "key": "battery_failure",
+      "name": "Worn or failed battery",
+      "part": "battery",
+      "status": "less_likely",
+      "explains_problem": true,
+      "evidence": [
+        {
+          "direction": "weakens",
+          "strength": 1,
+          "statement": "The charging light stays off.",
+          "source": "answer"
+        },
+        {
+          "direction": "weakens",
+          "strength": 2,
+          "statement": "The laptop works normally with a different compatible charger.",
+          "source": "answer"
+        },
+        {
+          "direction": "weakens",
+          "strength": 1,
+          "statement": "The laptop does not run on mains power.",
+          "source": "answer"
+        }
+      ],
+      "uncertainties": [
+        "Not known: what the battery health report shows."
+      ],
+      "next_steps": [],
+      "repair": "Have the battery tested and replaced with one approved by the laptop maker.",
+      "cost": "service"
+    },
+    {
+      "key": "power_management",
+      "name": "Power settings or firmware state",
+      "part": "software",
+      "status": "less_likely",
+      "explains_problem": true,
+      "evidence": [
+        {
+          "direction": "weakens",
+          "strength": 2,
+          "statement": "The laptop works normally with a different compatible charger.",
+          "source": "answer"
+        },
+        {
+          "direction": "weakens",
+          "strength": 2,
+          "statement": "A power reset made no difference.",
+          "source": "answer"
+        }
+      ],
+      "uncertainties": [
+        "Not known: what the battery health report shows."
+      ],
+      "next_steps": [],
+      "repair": "Reset the power state, then install the maker's firmware and power updates.",
+      "cost": "free"
+    },
+    {
+      "key": "outlet_problem",
+      "name": "Wall socket or power strip problem",
+      "part": null,
+      "status": "ruled_out",
+      "explains_problem": true,
+      "evidence": [
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "The charging light stays off.",
+          "source": "answer"
+        },
+        {
+          "direction": "rules_out",
+          "strength": 2,
+          "statement": "Another appliance works in the same socket.",
+          "source": "answer"
+        },
+        {
+          "direction": "supports",
+          "strength": 1,
+          "statement": "The laptop does not run on mains power.",
+          "source": "answer"
+        }
+      ],
+      "uncertainties": [],
+      "next_steps": [],
+      "repair": "Use a different wall socket, without a power strip.",
+      "cost": "free"
+    },
+    {
+      "key": "charge_limit_setting",
+      "name": "Charge limit switched on",
+      "part": "software",
+      "status": "ruled_out",
+      "explains_problem": true,
+      "evidence": [
+        {
+          "direction": "rules_out",
+          "strength": 2,
+          "statement": "Charging does not stop at one fixed level.",
+          "source": "answer"
+        },
+        {
+          "direction": "weakens",
+          "strength": 1,
+          "statement": "The charging light stays off.",
+          "source": "answer"
+        },
+        {
+          "direction": "weakens",
+          "strength": 1,
+          "statement": "The laptop does not run on mains power.",
+          "source": "answer"
+        }
+      ],
+      "uncertainties": [],
+      "next_steps": [],
+      "repair": "Change the charge limit in the battery settings, or leave it on to slow battery wear.",
+      "cost": "free"
+    }
+  ],
+  "assessment": {
+    "outcome": "repair_recommended",
+    "headline": "Repair recommended",
+    "reasons": [
+      "The evidence supports: faulty or underpowered charger; damaged charging cable.",
+      "The repair costs 5% of a comparable replacement. Weighed with the other factors, a repair makes sense up to about 75%.",
+      "Each further year costs less with a repair.",
+      "It is about 3 years old, against a planning life of 6 years.",
+      "The parts are available.",
+      "Once repaired, it does everything you need.",
+      "It had no other faults."
+    ],
+    "cost_ratio": 5.0,
+    "factors": [
+      {
+        "key": "cost_ratio",
+        "label": "Repair cost ratio",
+        "finding": "The repair costs 5% of a comparable replacement. Weighed with the other factors, a repair makes sense up to about 75%.",
+        "leans": "repair",
+        "weight": 2
+      },
+      {
+        "key": "yearly_cost",
+        "label": "Cost per year of use",
+        "finding": "Each further year costs less with a repair.",
+        "leans": "repair",
+        "weight": 1
+      },
+      {
+        "key": "age",
+        "label": "Device age",
+        "finding": "It is about 3 years old, against a planning life of 6 years.",
+        "leans": "repair",
+        "weight": 1
+      },
+      {
+        "key": "parts",
+        "label": "Parts availability",
+        "finding": "The parts are available.",
+        "leans": "repair",
+        "weight": 1
+      },
+      {
+        "key": "warranty",
+        "label": "Warranty",
+        "finding": "There is no active warranty.",
+        "leans": "neutral",
+        "weight": 0
+      },
+      {
+        "key": "performance",
+        "label": "Performance",
+        "finding": "Once repaired, it does everything you need.",
+        "leans": "repair",
+        "weight": 1
+      },
+      {
+        "key": "reliability",
+        "label": "Reliability",
+        "finding": "It had no other faults.",
+        "leans": "repair",
+        "weight": 1
+      }
+    ],
+    "comparison": [
+      {
+        "factor": "Estimated cost",
+        "repair": "USD 40",
+        "replacement": "USD 800"
+      },
+      {
+        "factor": "Expected useful life",
+        "repair": "3 years (estimate)",
+        "replacement": "5 years (estimate)"
+      },
+      {
+        "factor": "Cost per year of use",
+        "repair": "USD 13",
+        "replacement": "USD 160"
+      },
+      {
+        "factor": "Parts availability",
+        "repair": "Available",
+        "replacement": "Not applicable"
+      },
+      {
+        "factor": "Performance",
+        "repair": "Meets your needs once repaired",
+        "replacement": "That of a new device"
+      },
+      {
+        "factor": "Environmental impact",
+        "repair": "Keeps about 2 kg of electronics in use for longer",
+        "replacement": "Creates demand for another device"
+      }
+    ],
+    "switch_point": {
+      "amount": 600.0,
+      "ratio": 75.0
+    },
+    "uncertainties": [
+      "The repair cost is your own estimate. Get a written quote before you decide.",
+      "The replacement cost is your own estimate. Check the current price of a comparable device."
+    ],
+    "needs_verification": true,
+    "repair_options": [
+      {
+        "fault": "Faulty or underpowered charger",
+        "status": "supported",
+        "repair": "Replace the charger with one that matches the laptop maker's voltage, wattage and connector.",
+        "cost": "part"
+      },
+      {
+        "fault": "Damaged charging cable",
+        "status": "supported",
+        "repair": "Replace the cable, or the whole charger if the cable is fixed to it.",
+        "cost": "part"
+      },
+      {
+        "fault": "Main board or power circuit fault",
+        "status": "possible",
+        "repair": "Have a technician test the main board. Ask for a board repair price as well as a board replacement price.",
+        "cost": "service"
+      }
+    ],
+    "potential_waste_avoided_kg": 2.0,
+    "waste_basis": "Based on 2 kg, FixIt's planning assumption for this type of device. Add the real weight for a better estimate.",
+    "currency": "USD"
+  }
+}

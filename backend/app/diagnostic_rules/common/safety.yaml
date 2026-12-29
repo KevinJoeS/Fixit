@@ -1,0 +1,206 @@
+# Safety rules. They apply to every device category and are read only by the
+# safety engine. Nothing in the diagnostic rules or the language model can
+# switch them off.
+#
+# Two levels read the user's own words. `patterns` are clear statements of danger
+# and stop the session at once. A `hint` is any word that brushes against the
+# topic. It stops nothing, but the safety question then names that danger first,
+# because no list of patterns can foresee every way of putting it.
+
+screen:
+  key: safety_screen
+  topic: whether anything dangerous is happening
+  text: Do you notice any of these right now, or did you at any point since the problem began?
+  help: Look, listen and smell from the outside only. Choose everything that applies.
+  none_label: None of these
+
+conditions:
+  - key: swollen_battery
+    title: Possible swollen battery
+    screen_label: Swelling, or a bulging case or trackpad
+    message: >-
+      A swollen battery can catch fire. Troubleshooting has stopped, because no
+      further check is worth that risk.
+    actions:
+      - Shut the device down if you can do it normally, and stop using it.
+      - Unplug the charger and do not charge it again.
+      - Do not press on the bulge, puncture it or try to take the battery out.
+      - Keep it on a hard, non-flammable surface away from anything that burns.
+      - Take it to a repair professional, and tell them the battery may be swollen.
+    hint: '\b(?:gap|bump|hump|bent|warped|uneven|rounded|curved|lift(?:s|ed|ing)?|raised|risen|separat\w+|expand\w*|close|shut|flat|fat|thick(?:er)?)\b'
+    patterns:
+      - '\bswoll?en\b'
+      - '\bswell(?:s|ed|ing)?\b'
+      - '\bbulg(?:e|es|ed|ing)\b'
+      - '\bpuff(?:ed|y|ing)\b'
+      - '\bbattery\b.{0,30}\b(?:expand(?:ed|ing|s)?|bloat(?:ed|ing)?)\b'
+      - '\b(?:trackpad|touchpad)\b.{0,25}\b(?:lifting|lifted|raised|higher|popp(?:ed|ing)|pushed|stick(?:s|ing) (?:up|out))\b'
+      - '\b(?:bottom|underside|case|casing|cover|lid)\b.{0,25}\b(?:pushed (?:up|out)|bow(?:s|ed|ing)?|domed|rounded|curved|balloon(?:s|ed|ing)?)\b'
+      - '\b(?:rocks?|rocking|wobbles?)\b.{0,15}\b(?:on|when)\b.{0,15}\b(?:table|desk|flat)\b'
+      - '\b(?:not|no longer) (?:\w+ )?(?:sits?|lies?|lays?)\b.{0,15}\bflat\b'
+    image_findings: [battery_swelling]
+    answers:
+      casing_gap: [bulging]
+
+  - key: burning_smell
+    title: Burning smell
+    screen_label: A burning or chemical smell
+    message: >-
+      A burning smell means something is overheating or has already failed.
+      Troubleshooting has stopped.
+    actions:
+      - Unplug the charger at the wall, then shut the device down.
+      - Do not plug it in or switch it on again.
+      - Move it away from anything that burns, and let it cool in the open.
+      - Have a repair professional inspect both the device and its charger.
+    hint: '\b(?:smell\w*|odou?rs?|stench|whiff|scent|acrid|burn\w*)\b'
+    patterns:
+      - '\b(?:burn(?:ing|t|ed)?|chemical|smoky|melting|acrid|electrical)\b.{0,12}\b(?:smells?|odou?rs?|stench|plastic)\b'
+      - '\bsmell(?:s|ing|ed)?\b(?:\W+\w+){0,4}\W+(?:burn\w*|smoke|smoky|melting|plastic|chemical)\b'
+      - '\b(?:stinks?|stank|stinking|reeks?)\b'
+
+  - key: smoke
+    title: Smoke
+    screen_label: Smoke
+    message: Smoke means active overheating or a battery failure. Troubleshooting has stopped.
+    actions:
+      - Move away from the device. If you can reach the wall socket safely, switch off the power there.
+      - If smoke continues or you see flames, leave the room and call your local emergency number.
+      - Do not switch the device on or charge it again.
+      - Once it has been cold for some time, have a repair professional inspect it.
+    hint: '\b(?:smok\w+|fire|flames?|vapou?r|steam|fumes?|haze)\b'
+    patterns:
+      - '\bsmok(?:e|es|ed|ing|y)\b'
+      - '\b(?:caught|catching|on) fire\b'
+      - '\bfire\b.{0,15}\b(?:came|coming|from|out)\b'
+      - '\b(?:flames?|fumes)\b'
+
+  - key: sparks
+    title: Sparks or an electric shock
+    screen_label: Sparks, or a shock when touching it
+    message: Sparks or shocks point to an electrical fault that can injure you. Troubleshooting has stopped.
+    actions:
+      - Switch the power off at the wall before you touch the charger or cable.
+      - Stop using the device, the charger and that wall socket.
+      - Have a repair professional inspect the device and charger.
+    hint: '\b(?:spark\w*|electric\w*|shock\w*|static|jolt\w*|zap\w*|flash|crackle)\b'
+    patterns:
+      - '\bspark(?:s|ed|ing)?\b'
+      - '\btingl(?:e|es|ed|ing|y)\b'
+      - '\b(?:electric(?:al)? shocks?|shock(?:s|ed) me|got (?:a |an )?shock(?:ed)?|(?:gives?|gave) me (?:\w+ ){0,3}shocks?|zap(?:s|ped) me)\b'
+
+  - key: liquid_damage
+    title: Liquid damage
+    screen_label: Liquid spilled on it, or it got wet
+    message: >-
+      Liquid can short live parts and keep corroding them for days, even if the
+      device seems fine. Troubleshooting has stopped.
+    actions:
+      - Unplug the charger and shut the device down now. Leave it off.
+      - Do not charge it or switch it on to test it.
+      - Wipe away liquid you can see on the outside, and do not use heat to dry it.
+      - Take it to a repair professional soon. Early cleaning prevents much of the corrosion.
+    hint: '\b(?:water|milk|coffee|tea|juice|soda|cola|wine|beer|soup|drink|liquid|fluid|rain|snow|sea|pool|puddle|sink|wet|damp|moist\w*|leak\w*|drip\w*|spray|splash\w*|cup|mug|glass|bottle|cleaned|cleaner|sanitiser|sanitizer)\b'
+    patterns:
+      - '\bspil(?:l|ls|led|t|ling)\b(?! nothing)'
+      - '\b(?:liquid|water) damaged?\b'
+      - '\b(?:water|coffee|tea|juice|liquid|wine|beer|soda|cola|milk|drink|soup|rain)\b.{0,25}\b(?:on|in|into|inside|onto|over|under|behind|through)(?:\W+\w+){0,2}\W+(?:it|laptop|\w*book|computer|pc|device|machine|keyboard|keys|screen|display|trackpad|touchpad|ports?|vents?|speakers?|case|casing)\b'
+      - '\b(?:got|gotten|getting|is|was) (?:(?!not |never )\w+ )?(?:wet|soaked|damp)\b'
+      - '\b(?:bottle|drink|glass|cup|mug|water|liquid|battery)\b.{0,20}\b(?:leak(?:s|ed|ing)?|drip(?:s|ped|ping)?|tipped|toppled)\b'
+      - '\bknocked\b.{0,25}\b(?:glass|cup|mug|drink|bottle)\b'
+      - '\b(?:dropped|fell)\b.{0,30}\b(?:water|sink|bath|bathtub|pool|toilet|puddle)\b'
+      - '\b(?:in|by) the (?:rain|bath|bathtub|shower|sink|pool)\b'
+      - '\brain(?:ed|ing)? on\b'
+      - '\b(?:splash(?:ed|es|ing)?|soaked|drenched|submerged|waterlogged|washing machine)\b'
+      - '\bpour(?:s|ed|ing)?\b.{0,25}\b(?:on|over|in|into)\b'
+      - '\b(?:moisture|condensation|damp)\b.{0,20}\b(?:in|inside|under|behind|on)\b'
+      - '\b(?:pee(?:d|ing)?|urine|vomit(?:ed)?)\b'
+    answers:
+      recent_event: [liquid]
+
+  - key: melted_cable
+    title: Melted cable or connector
+    screen_label: A melted or scorched cable, plug or port
+    message: Melted plastic means the power connection has overheated. Troubleshooting has stopped.
+    actions:
+      - Switch the power off at the wall before you touch the cable.
+      - Do not use that charger, cable or port again.
+      - Have a repair professional inspect the charging port before you connect any other charger.
+    hint: '\b(?:melt\w*|soft(?:ened)?|brown|black(?:ened)?|burn\w*|scorch\w*|fused|stuck)\b'
+    patterns:
+      - '\bmelt(?:s|ed|ing)?\b'
+      - '\b(?:scorch(?:ed|ing)?|charred|singed|burn marks?)\b'
+      - '\b(?:deformed|warped|softened)\b.{0,20}\b(?:heat|hot)\b'
+      - '\b(?:burnt|burned|blackened) (?:cable|cord|plug|port|connector|charger|adapter|pins?)\b'
+      - '\b(?:cable|cord|plug|port|connector|charger|adapter|pins?)\b.{0,20}\b(?:burnt|burned|blackened)\b'
+
+  - key: exposed_electrical
+    title: Exposed wiring or components
+    screen_label: Bare wires or exposed circuitry
+    message: Exposed electrical parts can shock you or start a fire. Troubleshooting has stopped.
+    actions:
+      - Switch the power off at the wall before you touch the cable or device.
+      - Do not tape over the damage and carry on using it.
+      - Stop using the damaged part, and have a repair professional inspect it.
+    hint: '\b(?:wires?|cable|cord|insulation|sleeve|jacket|strands?|bare|naked|exposed|torn|cracked|circuit\w*)\b'
+    patterns:
+      - '\b(?:exposed|bare|frayed)\b.{0,15}\b(?:wires?|wiring|cables?|cords?|circuit\w*|electronics|components?)\b'
+      - '\b(?:wires?|wiring|circuit boards?)\b.{0,20}\b(?:exposed|visible|showing|sticking out)\b'
+      - '\b(?:cable|cord|charger|wire)\b.{0,20}\bfray(?:ed|ing)?\b'
+      - '\b(?:copper|insulation)\b'
+      - '\b(?:cable|cord|wire)\b.{0,15}\b(?:split|torn|ripped|sliced)\b'
+      - '\bsee(?:n|ing)?\b.{0,20}\b(?:wires?|wiring|circuit\w*)\b'
+      - '\b(?:cable|cord|wire)\b.{0,15}\b(?:is|was|got|has been) (?:\w+ )?(?:torn|split|cut|chewed|ripped|sliced)\b(?! (?:in|out))'
+      - '\b(?:chew(?:ed|s)?|gnaw(?:ed|s)?|ripped|tore|cut (?:through|into))\b.{0,25}\b(?:cable|cord|wire|charger)\b'
+
+  - key: excessive_heat
+    title: Excessive heat
+    screen_label: Too hot to keep a hand on
+    message: >-
+      A device that is too hot to touch can damage its battery and burn you.
+      Troubleshooting has stopped.
+    actions:
+      - Unplug the charger and shut the device down.
+      - Leave it on a hard surface with space around it until it is fully cool.
+      - Do not charge it or cover it while it is hot.
+      - Have a repair professional inspect it before you go back to normal use.
+    hint: '\b(?:hot|heat\w*|overheat\w*|burn\w*|scorch\w*|roast\w*|cook\w*|warm)\b'
+    patterns:
+      - '\btoo hot to (?:touch|hold|handle|use|rest|keep)\b'
+      - '\b(?:burning|scalding|extremely|dangerously) hot\b'
+      - '\bhot enough to\b'
+      - '\b(?:can|could) not (?:even )?(?:touch it|hold it|keep (?:my|your|a) hand)\b'
+      - '\b(?:burn(?:s|t|ed|ing)?|scald(?:s|ed|ing)?) (?:my|me)\b'
+    answers:
+      heat_level: [too_hot]
+
+# Shown when a photo may show one of these dangers, until the user has looked for themselves.
+caution:
+  title: "Check for this:"
+  message: A photo may show this. Stop using and charging the device until you have looked at it yourself.
+  actions:
+    - Unplug the charger, then look at the device from every side without pressing on it.
+    - If you see it too, choose it in the safety check and stop using the device.
+
+# Shown for any device with an open critical alert.
+general_advice: Have a repair professional inspect the device before you use or charge it again.
+
+# Instructions that must never reach a user, whoever wrote them.
+prohibited:
+  - '\b(?:open(?:ing)?|unscrew(?:ing)?|disassembl\w+|dismantl\w+|tak(?:e|ing) apart|pry(?:ing)?|remov(?:e|ing)|lift(?:ing)? off|tak(?:e|ing) off|tak(?:e|ing) out|detach(?:ing)?|unplug(?:ging)?|disconnect(?:ing)?|replac(?:e|ing))\b[^.!?\n]{0,40}\b(?:back cover|bottom cover|bottom panel|back panel|case|casing|chassis|housing|screws?|internal \w+|motherboard|heat ?sink)\b'
+  - '\b(?:open(?:ing)?|disassembl\w+|dismantl\w+|tak(?:e|ing) apart)\b[^.!?\n]{0,20}\b(?:laptop|device|computer|phone|charger|adapter|battery)\b'
+  - '\b(?:remov(?:e|ing)|tak(?:e|ing) out|pull(?:ing)? out|detach(?:ing)?|disconnect(?:ing)?|swap(?:ping)?|replac(?:e|ing))\b[^.!?\n]{0,25}\bbattery\b'
+  - '\b(?:punctur\w+|pierc\w+|solder\w*|multimeter|voltmeter|jump(?:er)? wire|short(?:ing)? (?:the|out|across)|bypass\w*)\b'
+  - '\b(?:lift(?:ing)? off|pry(?:ing)?|pop(?:ping)? (?:off|out)|remov(?:e|ing)|tak(?:e|ing) (?:off|out)|detach(?:ing)?)\b[^.!?\n]{0,30}\b(?:keyboard|keycaps?|palm ?rest|trackpad|touchpad|bezel|display|panel|fan|memory|ram|ssd|hard (?:drive|disk)|board)\b'
+  - '\btouch(?:ing)?\b[^.!?\n]{0,25}\b(?:wires?|wiring|circuit\w*|terminals?|contacts?|components?|board)\b'
+  - '\b(?:reseat\w*|thermal paste|heat gun|hair ?dryer|oven|freezer)\b'
+  - '\b(?:bag|bowl|box) of rice\b|\bin rice\b'
+
+# A photo or a description cannot show what happens inside a device. A model that names an internal
+# fault as if it had seen one is claiming too much, so its wording is withheld.
+not_observable:
+  - '\b(?:mother|main|logic|circuit) ?boards?\b'
+  - '\bbattery(?:''s)? (?:health|wear|capacity|fault|failure)\b'
+  - '\b(?:electrical|electronic|internal) (?:faults?|failures?|problems?|issues?|damage)\b'
+  - '\bshort(?:ed)?[- ]circuit\w*\b'
+  - '\b(?:faulty|failed|failing|dead|defective|degraded) (?:\w+ )?(?:battery|chips?|drive|ssd|memory|gpu|cpu|processor|capacitors?)\b'

@@ -1,0 +1,7 @@
+.dockerignore
+.env
+.env.*
+Dockerfile
+dist
+node_modules
+*.tsbuildinfo

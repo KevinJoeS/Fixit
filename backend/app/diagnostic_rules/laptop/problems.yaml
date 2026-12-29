@@ -1,0 +1,345 @@
+# Problems a user can report. `patterns` are used when no language model is
+# configured, and as a cross-check when one is. `questions` lists what may be
+# asked; the engine decides which of them are worth asking, and in what order.
+
+groups:
+  power: Power
+  charging: Charging
+  battery: Battery
+  performance: Performance
+  display: Display
+  keyboard: Keyboard
+  connectivity: Connectivity
+  audio: Audio
+  software: Software
+  physical: Physical damage
+
+problems:
+  no_power:
+    group: power
+    title: Laptop does not turn on
+    patterns:
+      - '\b(?:not|never|refuses to|fails? to)\b.{0,20}\b(?:turn(?:ing)? on|power(?:ing)? (?:on|up)|start(?:ing)?(?: up)?|switch(?:ing)? on|boot(?:ing)?(?: up)?)\b'
+      - '\b(?:dead|no power|no sign of life)\b'
+      - '\bnothing happens\b(?!.{0,30}\b(?:plug|charg|connect)\w*)'
+    faults: [outlet_problem, charger_fault, charging_port_fault, battery_failure, power_management, display_panel_fault, memory_fault, power_circuit_fault]
+    questions: [recent_event, power_response, charger_light, outlet_check, power_reset, other_charger, plug_fit, external_display]
+
+  random_shutdown:
+    group: power
+    title: Laptop shuts down at random
+    patterns:
+      - '\b(?:shuts?|shutting|turns?|turning|switch(?:es|ing)?|powers?)\b.{0,15}\b(?:down|off)\b.{0,30}\b(?:random(?:ly)?|sudden(?:ly)?|itself|its own|without warning|unexpected(?:ly)?|while|when|after)\b'
+      - '\b(?:random(?:ly)?|sudden(?:ly)?|unexpected(?:ly)?|keeps?)\b.{0,20}\b(?:shut(?:s|ting)?|turn(?:s|ing)?|switch(?:es|ing)?|power(?:s|ing)?)\b.{0,10}\b(?:down|off)\b'
+    faults: [cooling_problem, battery_failure, charger_fault, driver_fault, memory_fault, power_circuit_fault]
+    questions: [recent_event, shutdown_when, heat_level, vents_blocked, fan_behaviour, battery_jump, battery_health, error_message, memory_test]
+
+  starts_then_stops:
+    group: power
+    title: Laptop starts, then shuts down immediately
+    patterns:
+      - '\b(?:starts?|turns? on|powers? on|boots?)\b.{0,40}\b(?:then|and|but)\b.{0,25}\b(?:shuts?|turns?|switches|powers?|dies)\b.{0,10}(?:down|off|dies|\b)'
+      - '\b(?:immediately|instantly|right away|few seconds|seconds later)\b.{0,25}\b(?:shuts?|turns?|powers?|dies)\b'
+    faults: [battery_failure, charger_fault, cooling_problem, power_management, memory_fault, power_circuit_fault]
+    questions: [recent_event, power_source_change, power_reset, other_charger, fan_behaviour, heat_level, memory_test]
+
+  not_charging:
+    group: charging
+    title: Laptop is not charging
+    patterns:
+      - '\b(?:not|never|stopped|no longer|fails? to|refuses to)\b.{0,15}\bcharg(?:e|es|ing)\b'
+      - '\b(?:plugged in|charger)\b.{0,30}\b(?:not charging|no charge|nothing|does nothing)\b'
+      - '\bbattery\b.{0,20}\b(?:stuck at|stays at|not going up|not increasing)\b'
+      - '\bnothing happens\b.{0,30}\b(?:plug|charg)\w*'
+    faults: [outlet_problem, charger_fault, charging_cable_fault, charging_port_fault, battery_failure, charge_limit_setting, power_management, power_circuit_fault]
+    questions: [recent_event, charge_ceiling, charger_light, outlet_check, cable_condition, plug_fit, other_charger, runs_plugged_in, battery_health, power_reset]
+
+  slow_charging:
+    group: charging
+    title: Laptop charges slowly
+    patterns:
+      - '\bcharg(?:e|es|ing)\b.{0,20}\b(?:slow(?:ly)?|too long|forever|hours|ages)\b'
+      - '\b(?:slow|weak)\b.{0,10}\bcharg(?:e|er|es|ing)\b'
+    faults: [charger_fault, charging_cable_fault, charging_port_fault, battery_failure, background_load]
+    questions: [charger_match, other_charger, cable_condition, plug_fit, load_check, battery_health, heat_level]
+
+  intermittent_charging:
+    group: charging
+    title: Charging cuts in and out
+    patterns:
+      - '\bcharg(?:e|es|ing|er)\b.{0,40}\b(?:intermittent(?:ly)?|on and off|cuts? (?:in|out)|sometimes|comes and goes|only (?:when|if|at)|certain (?:angle|position)|wiggle|connects? and disconnects?)\b'
+      - '\b(?:intermittent(?:ly)?|sometimes|only)\b.{0,20}\bcharg(?:e|es|ing)\b'
+      - '\b(?:wiggle|hold|move|bend)\b.{0,25}\b(?:cable|charger|plug|cord)\b'
+    faults: [charging_cable_fault, charging_port_fault, charger_fault, outlet_problem, power_circuit_fault]
+    questions: [recent_event, plug_fit, cable_condition, other_charger, outlet_check, charger_light]
+
+  adapter_not_detected:
+    group: charging
+    title: Charger or adapter is not detected
+    patterns:
+      - '\b(?:adapter|adaptor|charger)\b.{0,30}\b(?:not|unable)\b.{0,20}\b(?:detect(?:ed)?|recogni[sz]ed?|identif(?:y|ied)|determined?)\b'
+      - '\b(?:unknown|unsupported|unrecogni[sz]ed)\b.{0,10}\b(?:adapter|adaptor|charger)\b'
+    faults: [charger_fault, charging_cable_fault, charging_port_fault, power_management, power_circuit_fault]
+    questions: [charger_match, other_charger, cable_condition, plug_fit, power_reset]
+
+  battery_drain:
+    group: battery
+    title: Battery drains quickly
+    patterns:
+      - '\bbattery\b.{0,40}\b(?:drain(?:s|ed|ing)?|dies|dying|runs? (?:out|down)|goes down|finish(?:es)?|empties|not last(?:ing)?|short|only lasts?)\b'
+      - '\b(?:drain(?:s|ed|ing)?|poor|bad|short)\b.{0,15}\bbattery\b'
+    faults: [battery_failure, background_load, power_management, malware]
+    questions: [battery_health, load_check, drain_when, battery_jump, security_scan]
+
+  hot_while_charging:
+    group: battery
+    title: Laptop overheats while charging
+    patterns:
+      - '\b(?:hot|heats?|heating|overheat(?:s|ed|ing)?|warm)\b.{0,40}\bcharg(?:e|ed|er|ing)\b'
+      - '\bcharg(?:e|ed|er|ing)\b.{0,40}\b(?:hot|heats?|heating|overheat(?:s|ed|ing)?|warm)\b'
+    faults: [charger_fault, battery_failure, cooling_problem, background_load]
+    questions: [heat_level, heat_where, charger_match, vents_blocked, load_check, battery_health]
+
+  battery_fluctuates:
+    group: battery
+    title: Battery percentage jumps around
+    patterns:
+      - '\b(?:battery|percentage|percent)\b.{0,40}\b(?:jump(?:s|ed|ing)?|fluctuat(?:es|ing|ed)|drops? sudden(?:ly)?|suddenly drops?|inaccurate|wrong|erratic|random(?:ly)?)\b'
+    faults: [battery_gauge_drift, battery_failure, power_management]
+    questions: [battery_health, battery_jump, gauge_reset, power_reset]
+
+  overheating:
+    group: performance
+    title: Laptop overheats
+    patterns:
+      - '\boverheat(?:s|ed|ing)?\b'
+      - '\b(?:gets?|getting|runs?|running|becomes?|very|really|so|too)\b.{0,12}\bhot\b'
+      - '\b(?:heats? up|heating up|heating issue|heat(?:ing)? problem)\b'
+      - '\bfans?\b.{0,20}\b(?:loud|noisy|noise|constantly|full speed)\b'
+    faults: [cooling_problem, background_load, malware, battery_failure, charger_fault]
+    questions: [heat_level, heat_where, vents_blocked, fan_behaviour, load_check, security_scan]
+
+  slow_performance:
+    group: performance
+    title: Laptop is slow
+    patterns:
+      - '\b(?:slow(?:ly|er)?|sluggish|lag(?:s|gy|ging)?|laggy|crawl(?:s|ing)?)\b'
+      - '\btakes? (?:forever|ages|too long)\b'
+    faults: [background_load, insufficient_memory, slow_drive, drive_failing, storage_full, cooling_problem, malware, os_corruption]
+    questions: [load_check, storage_space, drive_type, memory_amount, slow_since, drive_warning, heat_level, security_scan]
+
+  apps_freeze:
+    group: performance
+    title: Applications freeze
+    patterns:
+      - '\b(?:freez(?:e|es|ing)|frozen|hang(?:s|ing)?|not responding|unresponsive|stuck)\b'
+    faults: [insufficient_memory, background_load, drive_failing, app_fault, driver_fault, storage_full, memory_fault]
+    questions: [one_or_many_apps, load_check, storage_space, memory_amount, drive_warning, slow_since, memory_test]
+
+  high_usage:
+    group: performance
+    title: High processor or memory use
+    patterns:
+      - '\b(?:high|100 ?%|maxed|full)\b.{0,20}\b(?:cpu|processor|ram|memory|disk)\b.{0,15}(?:\busage\b|\buse\b|\bload\b|)'
+      - '\b(?:cpu|processor|ram|memory|disk)\b.{0,20}(?:\b(?:usage|use|load|high|maxed)\b|\b100 ?%)'
+    faults: [background_load, malware, insufficient_memory, app_fault, slow_drive]
+    questions: [load_check, one_or_many_apps, memory_amount, security_scan, drive_type]
+
+  slow_boot:
+    group: performance
+    title: Laptop takes a long time to start
+    patterns:
+      - '\b(?:boot(?:s|ing)?|start(?:s|ing|up)?|start-up|turn(?:s|ing)? on|log ?in)\b.{0,30}\b(?:slow(?:ly)?|long|forever|ages|minutes)\b'
+      - '\b(?:slow|long)\b.{0,10}\b(?:boot|start-?up|startup)\b'
+      - '\b(?:takes?|taking|took)\b.{0,25}\b(?:boot(?: up)?|start(?: up)?|start-?up|log ?in|turn on)\b'
+    faults: [slow_drive, drive_failing, background_load, storage_full, os_corruption]
+    questions: [drive_type, startup_apps, storage_space, drive_warning, slow_since]
+
+  black_screen:
+    group: display
+    title: Screen stays black
+    patterns:
+      - '\b(?:black|blank|dark)\b.{0,10}\b(?:screen|display)\b'
+      - '\b(?:screen|display)\b.{0,20}\b(?:black|blank|dark|nothing|no picture|no image|not (?:turn|com)(?:e|ing)? ?on)\b'
+      - '\bno (?:display|picture)\b'
+    faults: [display_panel_fault, display_cable_fault, driver_fault, graphics_fault, memory_fault, power_management]
+    questions: [recent_event, power_response, external_display, faint_image, screen_marks, lid_angle, power_reset]
+
+  flickering:
+    group: display
+    title: Screen flickers
+    patterns:
+      - '\bflicker(?:s|ed|ing|y)?\b'
+      - '\b(?:screen|display)\b.{0,20}\b(?:flash(?:es|ing)?|blink(?:s|ing)?|strob(?:es|ing))\b'
+    faults: [driver_fault, display_cable_fault, display_panel_fault, graphics_fault]
+    questions: [recent_event, lid_angle, before_system, external_display, screen_marks]
+
+  screen_lines:
+    group: display
+    title: Lines on the screen
+    patterns:
+      - '\b(?:horizontal|vertical|coloured|colored|white|black|green|pink|strange|weird)?\s?lines?\b.{0,25}\b(?:screen|display)\b'
+      - '\b(?:screen|display)\b.{0,25}\b(?:lines?|stripes?|bars)\b'
+    faults: [display_panel_fault, display_cable_fault, graphics_fault, driver_fault]
+    questions: [recent_event, external_display, lid_angle, before_system, screen_marks]
+
+  external_display_missing:
+    group: display
+    title: External display is not detected
+    patterns:
+      - '\b(?:external|second|hdmi|monitor|projector|tv)\b.{0,40}\b(?:not|no)\b.{0,15}\b(?:detect(?:ed)?|recogni[sz]ed?|found|signal|working|display(?:ing)?)\b'
+      - '\b(?:display|monitor)\b.{0,10}\bnot detected\b'
+      - '\b(?:not|never|fails? to)\b.{0,12}\b(?:detect|recogni[sz]e|find|see)\b.{0,30}\b(?:external|second|hdmi|monitor|projector|tv)\b'
+    faults: [display_output_settings, external_link_fault, driver_fault, graphics_fault]
+    questions: [output_mode, other_link, monitor_elsewhere, recent_event]
+
+  keys_not_working:
+    group: keyboard
+    title: Some keys do not work
+    patterns:
+      - '\b(?:some|few|certain|several|one|a|the|my)?\s?(?:keys?|spacebar|space bar|enter key|letters?)\b.{0,25}\b(?:not|stopped|stuck|broken|dead)\b.{0,12}(?:\bwork(?:ing)?\b|\brespond(?:ing)?\b|\btype\b|\btyping\b|)'
+    faults: [keyboard_debris, keyboard_hardware, keyboard_settings, driver_fault]
+    questions: [recent_event, which_keys, sticky_keys, external_keyboard, filter_keys, keys_before_system]
+
+  key_delay:
+    group: keyboard
+    title: Keyboard responds with a delay
+    patterns:
+      - '\b(?:keyboard|typing|keys?|type|input)\b.{0,30}\b(?:delay(?:ed|s)?|lag(?:s|gy|ging)?|late|slow(?:ly)?)\b'
+      - '\b(?:delay|lag)\b.{0,20}\b(?:typ(?:e|ing)|keys?|keyboard)\b'
+    faults: [keyboard_settings, background_load, driver_fault, keyboard_hardware]
+    questions: [filter_keys, external_keyboard, load_check, keys_before_system, recent_event]
+
+  keyboard_dead:
+    group: keyboard
+    title: Whole keyboard does not respond
+    patterns:
+      - '\b(?:whole|entire|complete)\b.{0,12}\bkeyboard\b'
+      - '\bkeyboard\b(?!.{0,15}\bkeys?\b).{0,25}\b(?:not|stopped|dead)\b.{0,12}(?:\bwork(?:ing)?\b|\brespond(?:ing)?\b|)'
+    faults: [driver_fault, keyboard_hardware, keyboard_settings, os_corruption, power_circuit_fault]
+    questions: [recent_event, external_keyboard, keys_before_system, filter_keys, power_reset_keyboard]
+
+  wifi_unavailable:
+    group: connectivity
+    title: Wi-Fi is unavailable
+    patterns:
+      - '\b(?:wi-?fi|wireless|internet)\b.{0,30}\b(?:not|no|missing|disappeared|unavailable|gone|disabled)\b'
+      - '\b(?:no|not connect to|unable to connect to)\b.{0,12}\b(?:wi-?fi|wireless|internet|network)\b'
+    faults: [wireless_settings, router_fault, driver_fault, wireless_hardware_fault]
+    questions: [other_devices_wifi, wifi_switch, recent_event, other_network, usb_adapter]
+
+  wifi_drops:
+    group: connectivity
+    title: Wi-Fi keeps disconnecting
+    patterns:
+      - '\b(?:wi-?fi|wireless|internet|network|connection)\b.{0,30}\b(?:disconnect(?:s|ed|ing)?|drop(?:s|ped|ping)?|cuts? out|unstable|intermittent|on and off|loses?)\b'
+      - '\b(?:disconnect(?:s|ed|ing)?|drop(?:s|ped|ping)?|los(?:es|ing))\b.{0,20}\b(?:wi-?fi|wireless|internet|network|connection)\b'
+    faults: [router_fault, wireless_settings, driver_fault, wireless_hardware_fault]
+    questions: [other_devices_wifi, other_network, near_router, drops_when, recent_event, usb_adapter]
+
+  bluetooth_fault:
+    group: connectivity
+    title: Bluetooth is not working
+    patterns:
+      - '\bbluetooth\b'
+    faults: [wireless_settings, accessory_fault, driver_fault, wireless_hardware_fault]
+    questions: [bluetooth_switch, accessory_elsewhere, pair_again, recent_event]
+
+  no_sound:
+    group: audio
+    title: No sound
+    patterns:
+      - '\bno (?:sound|audio)\b'
+      - '\b(?:sound|audio|speakers?)\b.{0,25}\b(?:not|stopped|gone|missing)\b'
+      - '\bcan not hear\b(?! me)'
+    faults: [audio_settings, driver_fault, speaker_fault]
+    questions: [output_device, headphones, recent_event, sound_before_system]
+
+  mic_fault:
+    group: audio
+    title: Microphone is not working
+    patterns:
+      - '\b(?:mic|microphone)\b'
+      - '\b(?:nobody|no one|people|they|others?)\b.{0,15}\bcan not hear me\b'
+    faults: [audio_settings, app_fault, driver_fault, microphone_fault]
+    questions: [mic_permission, mic_other_app, headset_mic, recent_event]
+
+  distorted_sound:
+    group: audio
+    title: Speakers sound distorted
+    patterns:
+      - '\b(?:sound|audio|speakers?|music)\b.{0,30}\b(?:distort(?:s|ed|ion)?|crackl(?:e|es|ing|y)|buzz(?:es|ing)?|static|muffled|rattl(?:e|es|ing)|robotic)\b'
+      - '\b(?:distort(?:ed|ion)|crackling|buzzing|muffled)\b.{0,20}\b(?:sound|audio|speakers?)\b'
+    faults: [speaker_fault, driver_fault, audio_settings, app_fault]
+    questions: [headphones_clean, distortion_when, sound_effects, recent_event]
+
+  boot_error:
+    group: software
+    title: Error when starting
+    patterns:
+      - '\b(?:no boot(?:able)?|boot (?:error|device|failure)|operating system not found|inaccessible boot|bootmgr|automatic repair|startup repair)\b'
+      - '\b(?:error|message)\b.{0,30}\b(?:boot(?:s|ing)?|start(?:s|ing|up)?)\b'
+      - '\bstuck\b.{0,20}\b(?:logo|loading|boot|start)\b'
+    faults: [drive_failing, os_corruption, driver_fault, memory_fault]
+    questions: [error_message, recent_event, safe_mode, drive_warning, memory_test]
+
+  system_crash:
+    group: software
+    title: Operating system crashes
+    patterns:
+      - '\b(?:blue ?screen|bsod|kernel panic|stop code)\b'
+      - '\b(?:windows|mac ?os|system|laptop|computer|pc)\b.{0,20}\b(?:crash(?:es|ed|ing)?|restarts?|rebooting|reboots?)\b'
+    faults: [driver_fault, memory_fault, drive_failing, os_corruption, cooling_problem]
+    questions: [recent_event, error_message, safe_mode, memory_test, drive_warning, heat_level]
+
+  driver_issue:
+    group: software
+    title: Driver problem
+    patterns:
+      - '\bdrivers?\b'
+      - '\bdevice manager\b'
+    faults: [driver_fault, os_corruption, wireless_hardware_fault]
+    questions: [recent_event, driver_reinstall, safe_mode, other_system_errors]
+
+  app_crashes:
+    group: software
+    title: Apps keep failing
+    patterns:
+      - '\b(?:apps?|applications?|programs?|software|browser|chrome|excel|word)\b.{0,25}\b(?:crash(?:es|ed|ing)?|clos(?:es|ing)|quit(?:s|ting)?|fail(?:s|ing|ures?)?|not open)\b'
+    faults: [app_fault, os_corruption, insufficient_memory, malware, drive_failing, memory_fault]
+    questions: [one_or_many_apps, app_reinstall, storage_space, load_check, security_scan, drive_warning, memory_test]
+
+  broken_hinge:
+    group: physical
+    title: Broken hinge
+    patterns:
+      - '\bhinges?\b'
+      - '\blid\b.{0,25}\b(?:loose|broken|wobbl\w+|not (?:close|stay))\b'
+    faults: [hinge_fault, casing_fault, display_cable_fault]
+    questions: [recent_event, hinge_feel, casing_gap, lid_angle]
+
+  cracked_screen:
+    group: physical
+    title: Cracked screen
+    patterns:
+      - '\b(?:crack(?:s|ed)?|shatter(?:ed)?|smashed|broken|broke)\b.{0,15}\b(?:screen|display|glass)\b'
+      - '\b(?:screen|display|glass)\b.{0,20}\b(?:crack(?:s|ed)?|shatter(?:ed)?|smashed|broken|broke)\b'
+    faults: [display_panel_fault, display_cable_fault, casing_fault]
+    questions: [recent_event, screen_marks, lid_angle, external_display, casing_gap]
+
+  damaged_port:
+    group: physical
+    title: Damaged charging port
+    patterns:
+      - '\b(?:damaged?|broken|loose|bent|burnt)\b.{0,20}\b(?:port|socket|charging (?:jack|hole|pin))\b'
+      - '\b(?:port|socket|charging (?:jack|hole|pin))\b.{0,25}\b(?:damaged?|broken|loose|bent|fell|pushed in)\b'
+    faults: [charging_port_fault, charging_cable_fault, power_circuit_fault]
+    questions: [recent_event, plug_fit, cable_condition, other_charger, runs_plugged_in]
+
+  loose_casing:
+    group: physical
+    title: Loose casing
+    patterns:
+      - '\b(?:cas(?:e|ing)|body|shell|bottom|cover|panel|frame)\b.{0,25}\b(?:loose|open(?:ing)?|gap|separat(?:ed|ing)|coming (?:off|apart)|broken|cracked|missing)\b'
+    faults: [casing_fault, hinge_fault, battery_failure]
+    questions: [recent_event, casing_gap, hinge_feel, battery_health]

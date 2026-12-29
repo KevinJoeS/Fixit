@@ -1,0 +1,32 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# User uploads, generated reports and local data
+backend/storage/
+.pgdata/
+
+# Model weights and labelled images are fetched or supplied locally, never committed
+ml/models/
+ml/datasets/images/
+ml/evaluation/results/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
