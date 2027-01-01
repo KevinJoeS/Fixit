@@ -29,7 +29,7 @@ function RouteError() {
           ? "The address may be wrong, or the page has moved."
           : "Something went wrong while showing this page. Reloading usually helps. Your saved data is not affected."}
       </p>
-      <Button onClick={() => (missing ? window.location.assign("/") : window.location.reload())}>
+      <Button onClick={() => (missing ? window.location.assign("/app") : window.location.reload())}>
         {missing ? "Go to the overview" : "Reload"}
       </Button>
     </main>
@@ -50,7 +50,7 @@ export const router = createBrowserRouter([
     ErrorBoundary: RouteError,
     HydrateFallback: FirstLoad,
     children: [
-      { path: "/", element: <Navigate to="/app" replace /> },
+      { path: "/", element: <Navigate to="/about" replace /> },
       { path: "/about", lazy: page(() => import("@/pages/LandingPage")) },
       {
         path: "/app",

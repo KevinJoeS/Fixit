@@ -21,6 +21,8 @@ function StartForm({ device, category, capabilities }: StartFormProps) {
   const navigate = useNavigate();
   const [description, setDescription] = useState("");
   const [photos, setPhotos] = useState<PendingPhoto[]>([]);
+  const [allowOnline, setAllowOnline] = useState(false);
+  const { language_model: model } = capabilities;
   const start = useAction(async () => {
     let ready = photos;
     const waiting = photos.filter((photo) => !photo.uploadedId);
@@ -32,7 +34,7 @@ function StartForm({ device, category, capabilities }: StartFormProps) {
       setPhotos(ready);
     }
     const images = ready.flatMap((photo) => photo.uploadedId ?? []);
-    const session = await api.startSession(device.id, description, images);
+    const session = await api.startSession(device.id, description, images, allowOnline);
     const toPhotos = images.length > 0 && session.status !== "safety_stopped";
     await navigate(toPhotos ? `/app/sessions/${session.id}/images` : `/app/sessions/${session.id}`, { replace: true });
   });
@@ -64,6 +66,30 @@ function StartForm({ device, category, capabilities }: StartFormProps) {
             />
           )}
         </Field>
+        {model.available && model.online && (
+          <div className="mt-6 max-w-2xl rounded-control border border-line p-4">
+            <label className="flex min-h-11 items-center gap-3 font-semibold">
+              <input
+                type="checkbox"
+                className="size-5 shrink-0"
+                aria-describedby="online-note"
+                checked={allowOnline}
+                onChange={(event) => setAllowOnline(event.target.checked)}
+              />
+              Let {model.provider} help to recognise the problem
+            </label>
+            <div id="online-note" className="mt-1 space-y-2 text-sm text-muted">
+              <p>
+                Useful if you are not sure how to describe it. Only the text above is sent over the internet, not your
+                photos or answers. You confirm the suggestion, and FixIt's own rules do the rest.
+              </p>
+              <p>
+                Google may use the text to improve its products, and people may read it. Leave out names, addresses and
+                passwords. Tick this only if you are 18 or older.
+              </p>
+            </div>
+          </div>
+        )}
       </Section>
       <Section
         title="Photos (optional)"

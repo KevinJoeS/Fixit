@@ -61,10 +61,18 @@ function ServerFeatures() {
   const capabilities = useResource(api.capabilities, "capabilities");
   return (
     <Load resource={capabilities} what="the features">
-      {({ vision }) => (
-        <dl className="max-w-3xl space-y-4">
+      {({ vision, language_model: model }) => (
+        <dl className="max-w-3xl space-y-6">
           <div>
-            <dt className="font-semibold">{vision.available ? "On" : "Off"}</dt>
+            <dt className="font-semibold">Descriptions: {model.available ? model.provider : "FixIt's rules only"}</dt>
+            <dd className="text-muted">
+              {model.available
+                ? `${model.model} can suggest which problem you mean. ${model.online ? "It works over the internet, and FixIt asks you before each check." : "It runs on this computer."}`
+                : "Your descriptions stay on this computer."}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Photo analysis: {vision.available ? "on" : "off"}</dt>
             <dd className="text-muted">
               {vision.available
                 ? `${vision.model} looks for damage that can be seen from outside.`
@@ -83,7 +91,7 @@ export default function SettingsPage() {
       <Section title="Profile">
         <ProfileForm />
       </Section>
-      <Section title="Photo analysis">
+      <Section title="AI help">
         <ServerFeatures />
       </Section>
     </Page>

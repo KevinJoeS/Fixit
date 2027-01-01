@@ -39,17 +39,20 @@ export function CountBars({ title, rows, unit }: BarsProps & { title: string }) 
           <Bars rows={rows} unit={unit} />
         </Suspense>
       </div>
-      <table className="sr-only">
-        <caption>{title}</caption>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.label}>
-              <th scope="row">{row.label}</th>
-              <td>{plural(row.count, unit)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {/* The wrapper hides it: a table ignores the tiny size and would make narrow screens scroll sideways. */}
+      <div className="sr-only">
+        <table>
+          <caption>{title}</caption>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.label}>
+                <th scope="row">{row.label}</th>
+                <td>{plural(row.count, unit)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

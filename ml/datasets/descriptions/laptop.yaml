@@ -1,0 +1,45 @@
+# Descriptions to compare the rules with an online language model (compare_descriptions.py).
+# Made up on 30 December 2026 from the problem titles alone. No rule may be tuned to them:
+# that would make the comparison worthless. They are no messages from real users.
+# The Tamil and Hindi ones have not been checked by a native speaker.
+
+everyday:
+  no_power: ["I press the button and nothing happens, it is totally dead"]
+  random_shutdown: ["It just switches itself off in the middle of my work"]
+  not_charging: ["Plugged in all night and still at 3 percent in the morning"]
+  slow_charging: ["It needs almost the whole day to fill up the battery"]
+  intermittent_charging: ["The charging sign keeps coming and going when I touch the cable"]
+  battery_drain: ["I barely get one hour away from the socket now"]
+  battery_fluctuates: ["It said 60 percent and a minute later 12 percent"]
+  overheating: ["The underside gets so warm I cannot keep it on my lap"]
+  slow_performance: ["Everything takes forever, even opening a folder"]
+  slow_boot: ["I can make tea before the desktop shows up"]
+  black_screen: ["I hear the fan but there is no picture at all"]
+  flickering: ["The display keeps blinking like a bad tube light"]
+  screen_lines: ["There are coloured stripes from top to bottom of my display"]
+  external_display_missing: ["My projector stays blank when I connect it for class"]
+  keys_not_working: ["The letters e and r do nothing when I press them"]
+  key_delay: ["What I type appears a few seconds later"]
+  wifi_drops: ["I get thrown off the internet every few minutes, my phone is fine"]
+  bluetooth_fault: ["My wireless earbuds will not pair with it"]
+  no_sound: ["Videos play but I hear nothing"]
+  mic_fault: ["Nobody can hear me in online classes"]
+  distorted_sound: ["Music is crackly and harsh through the built-in speakers"]
+  system_crash: ["A blue page with a sad face comes and it restarts"]
+  app_crashes: ["Excel closes by itself again and again"]
+  broken_hinge: ["The lid does not stay up any more and wobbles"]
+  damaged_port: ["The hole where the charger goes is bent"]
+
+spelling:
+  not_charging: ["labtop not chargin since yesterdy"]
+  wifi_drops: ["wify disconect agan and agan"]
+  overheating: ["laptp getting to hot"]
+  battery_drain: ["batry finish very fast"]
+  no_sound: ["no soud comming from speeker"]
+  cracked_screen: ["screan is crakd in cornar"]
+
+other_languages:
+  not_charging: ["லேப்டாப் சார்ஜ் ஆகவில்லை", "Laptop charge aagala", "लैपटॉप चार्ज नहीं हो रहा है"]
+  slow_performance: ["லேப்டாப் ரொம்ப மெதுவாக இருக்கிறது", "Laptop bahut slow chal raha hai"]
+  no_sound: ["லேப்டாப்பில் சத்தம் வரவில்லை", "Laptop se awaaz nahi aa rahi"]
+  no_power: ["லேப்டாப் ஆன் ஆகவில்லை", "Laptop on nahi ho raha"]

@@ -31,6 +31,12 @@ from alembic import command  # noqa: E402
 from alembic.config import Config  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
+from app.core.config import Settings  # noqa: E402
+
+# No .env at all: a real Gemini key in it must never be used, or paid for, by a test.
+Settings.model_config["env_file"] = None
+os.environ.pop("GEMINI_API_KEY", None)
+
 from app.ai.llm import get_language_model  # noqa: E402
 from app.database.session import get_db  # noqa: E402
 from app.diagnostic_rules.loader import CategoryRules, get_categories  # noqa: E402
@@ -121,6 +127,13 @@ def vision(client) -> FakeVision:
 @pytest.fixture
 def model(client) -> FakeModel:
     fake = FakeModel()
+    app.dependency_overrides[get_language_model] = lambda: fake
+    return fake
+
+
+@pytest.fixture
+def online_model(client) -> FakeModel:
+    fake = FakeModel(online=True)
     app.dependency_overrides[get_language_model] = lambda: fake
     return fake
 

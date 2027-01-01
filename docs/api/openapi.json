@@ -3171,6 +3171,17 @@
             "type": "boolean",
             "title": "Available"
           },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
           "model": {
             "anyOf": [
               {
@@ -3181,12 +3192,18 @@
               }
             ],
             "title": "Model"
+          },
+          "online": {
+            "type": "boolean",
+            "title": "Online"
           }
         },
         "type": "object",
         "required": [
           "available",
-          "model"
+          "provider",
+          "model",
+          "online"
         ],
         "title": "LanguageModelInfo"
       },
@@ -4637,6 +4654,11 @@
             "maxItems": 20,
             "title": "Image Ids",
             "default": []
+          },
+          "allow_online": {
+            "type": "boolean",
+            "title": "Allow Online",
+            "default": false
           }
         },
         "additionalProperties": false,

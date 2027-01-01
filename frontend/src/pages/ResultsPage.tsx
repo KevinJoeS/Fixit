@@ -27,10 +27,10 @@ function Findings({ results, reload }: { results: Results; reload: () => void })
           <SafetyAlert alert={alert} />
         </div>
       ))}
-      <div className="max-w-3xl pb-10">
-        <p className="text-xl leading-relaxed">{results.summary}</p>
+      <div className="mb-5 rounded-panel bg-accent-soft p-5 sm:p-7">
+        <p className="max-w-3xl text-xl leading-relaxed font-semibold text-accent-deep sm:text-2xl">{results.summary}</p>
         {session.faults.length > 0 && (
-          <p className="mt-2 text-sm text-muted">
+          <p className="mt-3 text-sm">
             {results.summary_method === "llm"
               ? "Written by a language model from the evidence below, and checked by the safety rules."
               : "Put together by FixIt's rules from the evidence below."}
@@ -38,7 +38,7 @@ function Findings({ results, reload }: { results: Results; reload: () => void })
         )}
       </div>
       {session.faults.length > 0 && (
-        <section aria-labelledby="causes" className="border-t border-line py-8">
+        <section aria-labelledby="causes" className="panel mb-5 p-5 sm:p-7">
           <h2 id="causes" className="pb-4 text-xl font-bold">
             Possible causes
           </h2>
@@ -48,7 +48,7 @@ function Findings({ results, reload }: { results: Results; reload: () => void })
               <StatusKey />
             </div>
             {hasMap && (
-              <div className="order-first lg:order-none">
+              <div className="order-first rounded-panel bg-wash p-4 sm:p-6 lg:order-none">
                 <div className="mx-auto max-w-md lg:sticky lg:top-6">
                   <FaultMap category={session.device.category} faults={session.faults} numbers={numbers} />
                 </div>
@@ -98,7 +98,7 @@ function Findings({ results, reload }: { results: Results; reload: () => void })
           }}
         />
       </Section>
-      <p className="border-t border-line pt-6 text-muted">{results.disclaimer}</p>
+      <p className="px-1 pt-2 text-muted">{results.disclaimer}</p>
     </>
   );
 }

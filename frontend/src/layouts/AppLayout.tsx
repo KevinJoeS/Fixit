@@ -33,10 +33,10 @@ export function AppLayout() {
       </a>
       {/* Shown while the next page is still loading, after a short wait so that quick changes do not flicker */}
       {moving && <div role="progressbar" aria-label="Loading the page" className="page-progress" />}
-      <header className="border-b border-line bg-surface">
+      <header className="on-dark border-b border-white/15 bg-accent-deep text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 px-4 sm:px-6">
           <Link to="/app" className="py-3" aria-label="FixIt overview">
-            <Wordmark />
+            <Wordmark dark />
           </Link>
           <nav aria-label="Main" className="w-full sm:w-auto">
             <ul className="-mx-2 flex">
@@ -47,7 +47,7 @@ export function AppLayout() {
                     end={link.end}
                     className={({ isActive }) =>
                       `flex min-h-11 items-center border-b-[3px] px-2 pt-[3px] sm:min-h-15 sm:px-3 ${
-                        isActive ? "border-accent font-bold" : "border-transparent text-muted hover:text-ink"
+                        isActive ? "border-white font-bold" : "border-transparent text-accent-soft hover:text-white"
                       }`
                     }
                   >
@@ -59,12 +59,12 @@ export function AppLayout() {
           </nav>
         </div>
       </header>
-      <main ref={main} id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 sm:py-10">
+      <main ref={main} id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-10 outline-none sm:px-6 sm:pb-14">
         <ProfileProvider>
           <Outlet />
         </ProfileProvider>
       </main>
-      <footer className="border-t border-line">
+      <footer className="border-t border-line bg-surface">
         <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted sm:px-6">
           FixIt gives an AI-assisted preliminary assessment. It is not a certified technician's diagnosis.{" "}
           <Link to="/about" className="link">

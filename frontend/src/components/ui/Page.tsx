@@ -17,25 +17,38 @@ interface PageProps {
   intro?: ReactNode;
   back?: { to: string; label: string };
   actions?: ReactNode;
+  /** Fills the right side of the dark band on wide screens. */
+  picture?: ReactNode;
+  /** Closes the dark band, below the title. */
+  figures?: ReactNode;
   children: ReactNode;
 }
 
-export function Page({ title, tabTitle, intro, back, actions, children }: PageProps) {
+export function Page({ title, tabTitle, intro, back, actions, picture, figures, children }: PageProps) {
   useTitle(tabTitle ?? title);
   return (
     <>
-      <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 pb-8">
-        <div className="max-w-2xl min-w-0">
-          {back && (
-            <Link to={back.to} className="link mb-3 inline-flex items-center gap-1.5 py-1 text-sm">
-              <ArrowLeft aria-hidden className="size-4" />
-              {back.label}
-            </Link>
-          )}
-          <h1 className="text-3xl font-bold break-words sm:text-4xl">{title}</h1>
-          {intro && <div className="mt-2 text-lg text-muted">{intro}</div>}
+      <header className="page-band on-dark mb-8 pt-6 pb-8 text-white sm:pt-8 sm:pb-10">
+        <div className={picture ? "grid items-center gap-x-10 md:grid-cols-[minmax(0,1fr)_auto]" : ""}>
+          <div className={picture ? "space-y-7" : "flex flex-wrap items-end justify-between gap-x-8 gap-y-5"}>
+            <div className="max-w-2xl min-w-0">
+              {back && (
+                <Link
+                  to={back.to}
+                  className="mb-3 inline-flex items-center gap-1.5 py-1 text-sm text-accent-soft underline underline-offset-4 hover:text-white"
+                >
+                  <ArrowLeft aria-hidden className="size-4" />
+                  {back.label}
+                </Link>
+              )}
+              <h1 className="text-3xl font-extrabold tracking-tight break-words sm:text-[2.6rem]">{title}</h1>
+              {intro && <div className="mt-2 text-lg text-accent-soft">{intro}</div>}
+            </div>
+            {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+          </div>
+          {picture && <div className="hidden md:block">{picture}</div>}
         </div>
-        {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+        {figures && <div className="mt-8">{figures}</div>}
       </header>
       {children}
     </>
@@ -49,13 +62,13 @@ interface SectionProps {
   id?: string;
 }
 
-/** The layout of a service manual: the heading beside the content, and a rule between sections. */
+/** The layout of a service manual: the heading beside the content, each section on its own sheet. */
 export function Section({ title, intro, children, id }: SectionProps) {
   return (
     <section
       aria-labelledby={id ? `${id}-title` : undefined}
       id={id}
-      className="grid gap-x-10 gap-y-4 border-t border-line py-8 lg:grid-cols-[15rem_minmax(0,1fr)]"
+      className="panel mb-5 grid gap-x-10 gap-y-4 p-5 sm:p-7 lg:grid-cols-[13rem_minmax(0,1fr)]"
     >
       <div>
         <h2 id={id ? `${id}-title` : undefined} className="text-xl font-bold">

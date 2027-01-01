@@ -11,7 +11,9 @@ export default function ReportsPage() {
       <Load resource={reports} what="your reports">
         {(list) =>
           list.length ? (
-            <ReportRows reports={list} />
+            <div className="panel px-5 py-2 sm:px-7 [&>.rows]:border-0">
+              <ReportRows reports={list} />
+            </div>
           ) : (
             <div className="space-y-5">
               <p className="text-lg text-muted">No reports yet. You can create one from the results of a check.</p>

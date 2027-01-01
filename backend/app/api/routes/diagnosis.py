@@ -25,7 +25,8 @@ def list_sessions(user: CurrentUser, diagnosis: Diagnosis, device_id: uuid.UUID 
 
 @router.post("/start", status_code=status.HTTP_201_CREATED)
 def start(data: StartDiagnosisIn, user: CurrentUser, diagnosis: Diagnosis) -> SessionOut:
-    return diagnosis.to_out(diagnosis.start(user, data.device_id, data.description, data.image_ids))
+    session = diagnosis.start(user, data.device_id, data.description, data.image_ids, allow_online=data.allow_online)
+    return diagnosis.to_out(session)
 
 
 @router.get("/{session_id}")

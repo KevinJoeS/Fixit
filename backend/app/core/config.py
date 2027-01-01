@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     vision_provider: Literal["auto", "clip", "none"] = "auto"
     clip_model_dir: Path = PROJECT_DIR / "ml" / "models" / "clip-vit-base-patch16"
     clip_threshold: float = Field(default=0.85, gt=0.5, lt=1)
+
+    # Optional online help to recognise a problem from its description. Off without a key.
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str = Field(default="gemini-3.5-flash-lite", pattern=r"^[\w.-]+$")
 
     @property
     def cors_origin_list(self) -> list[str]:

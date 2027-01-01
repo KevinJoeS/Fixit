@@ -65,8 +65,8 @@ function Progress({ session }: { session: Session }) {
         {done > 0 && `${plural(done, "answer")} so far. `}
         {left <= 1 ? "This is the last question." : `At most ${left} questions left.`}
       </p>
-      <div aria-hidden className="mt-1.5 h-1.5 bg-accent-soft">
-        <div className="h-full bg-accent transition-[width] duration-300" style={{ width: `${share}%` }} />
+      <div aria-hidden className="mt-2 h-2.5 overflow-hidden rounded-full bg-accent-soft">
+        <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${share}%` }} />
       </div>
     </div>
   );
@@ -90,8 +90,8 @@ function Running({ session, onChange, reload }: RunningProps) {
   const { problem } = session;
 
   return (
-    <div className="grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-      <div className="min-w-0">
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div className="panel min-w-0 p-5 sm:p-8">
         <Progress session={session} />
         {cautions.map((alert) => (
           <div key={alert.id} className="mb-6">
@@ -123,27 +123,27 @@ function Running({ session, onChange, reload }: RunningProps) {
         </div>
       </div>
 
-      <aside className="min-w-0 space-y-10">
+      <aside className="min-w-0 space-y-6">
         {session.faults.length > 0 && (
-          <section aria-labelledby="evidence">
+          <section aria-labelledby="evidence" className="panel p-5 sm:p-6">
             <h2 id="evidence" className="pb-3 text-xl font-bold">
               Evidence so far
             </h2>
             <FaultList faults={session.faults} compact />
           </section>
         )}
-        <section aria-labelledby="understood">
+        <section aria-labelledby="understood" className="panel p-5 sm:p-6">
           <h2 id="understood" className="pb-3 text-xl font-bold">
             What you described
           </h2>
-          <blockquote className="border-l-4 border-line pl-4 break-words">{problem.description}</blockquote>
-          {problem.extraction_method === "llm" && (
+          <blockquote className="rounded-control bg-wash px-4 py-3 break-words">{problem.description}</blockquote>
+          {problem.extraction_method === "llm" && !problem.extraction_note && (
             <p className="mt-2 text-sm text-muted">A language model read this description.</p>
           )}
           {problem.extraction_note && <p className="mt-2 text-sm text-muted">{problem.extraction_note}</p>}
         </section>
         {session.answered.length > 0 && (
-          <section aria-labelledby="answers">
+          <section aria-labelledby="answers" className="panel p-5 sm:p-6">
             <h2 id="answers" className="pb-3 text-xl font-bold">
               Your answers
             </h2>

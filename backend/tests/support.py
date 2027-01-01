@@ -125,7 +125,8 @@ class FakeModel:
     provider = "fake"
     model = "fake-model"
 
-    def __init__(self, text: str = "", output: Any = None):
+    def __init__(self, text: str = "", output: Any = None, online: bool = False):
+        self.online = online
         self.reply = text
         self.output = output
         self.calls: list[tuple[str, Any]] = []

@@ -26,7 +26,7 @@ In development, Vite's proxy takes the place of nginx.
 - **Routes hold no business logic.** They check the input, call one service and return its result.
 - **Engines are plain functions of their input.** The diagnostic, repairability, replacement and impact engines know nothing about HTTP, the database or AI. The same input always gives the same result, so they are easy to test.
 - **Device knowledge lives in the rule files.** Python code does not name laptop parts. [A test](../../backend/tests/test_modularity.py) adds a printer with nothing but rule files.
-- **AI is optional and replaceable.** Services see two small interfaces, `LanguageModel` and `VisionProvider`. Without a provider they use the rules, or say that a photo was not analysed. FixIt includes a local image model and no language model.
+- **AI is optional and replaceable.** Services see two small interfaces, `LanguageModel` and `VisionProvider`. Without a provider they use the rules, or say that a photo was not analysed. FixIt includes a local image model and an optional client for Google Gemini, which is off without a key.
 
 | Folder in `backend/app` | Purpose |
 | --- | --- |
@@ -39,7 +39,7 @@ In development, Vite's proxy takes the place of nginx.
 | `services/vision` | prepares photos and finds visible damage |
 | `services/reporting` | report contents and PDF |
 | `diagnostic_rules` | rule files and their validation |
-| `ai` | the interface for a language model |
+| `ai` | the interface for a language model, and the Gemini client |
 
 ## How a check runs
 
@@ -75,9 +75,11 @@ The engine works with word patterns, and [the evaluation](../../ml/evaluation/RE
 
 ## What AI may do
 
-No language model is included. If you add one behind the `LanguageModel` interface, in [llm.py](../../backend/app/ai/llm.py), these limits already apply to it.
+**Google Gemini** is online, so it may do one thing only: suggest up to three known problems for a description, if the user agreed for that check. Unknown keys are dropped. The rules read the same text. If both name the same problem, the check goes on. Otherwise the user chooses. [gemini.py](../../backend/app/ai/gemini.py) sends text only and never logs the key or the text.
 
-| Task | Rules without a model | With a language model | How the output is checked |
+A model that runs on this computer could do more. None is included. If you add one behind the `LanguageModel` interface, in [llm.py](../../backend/app/ai/llm.py), these limits already apply to it.
+
+| Task | Rules without a model | With a local language model | How the output is checked |
 | --- | --- | --- | --- |
 | Read a description | word patterns | picks from the known problems and answers | Unknown keys are dropped. A symptom or answer counts only with a quote that appears word for word in the description. |
 | Summarise results | fixed sentences | rewrites the findings | The safety engine checks it, and percentages are refused. |
@@ -91,7 +93,8 @@ A model never chooses a question, a status, a step or a recommendation. If it fa
 - **No sign-in.** One local profile owns all data. FixIt opens on `localhost` only.
 - **Other websites are kept out.** The API answers only to the host names in `ALLOWED_HOSTS`, and browsers let only the web app's own address call it. A strict content security policy in [nginx.conf](../../frontend/nginx.conf) allows only the app's own scripts. The API's interactive page, which loads scripts from another site, is off in production.
 - **Photos** are decoded and stored as new JPEG files under random names, which removes GPS positions and other metadata. They are served only through the API.
-- **Secrets** come from environment variables. The web app contains none.
+- **Secrets** come from environment variables. The web app contains none. The Gemini key is sent to Google only.
+- **Online help** is off by default. With a Gemini key, a description leaves the computer only if the user ticks the box for that check, and never if the safety engine finds a danger in it.
 - **Deleting** a device also deletes its photos and PDFs.
 - **Containers** run without root rights and with read-only file systems.
 

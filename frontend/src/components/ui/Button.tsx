@@ -7,8 +7,8 @@ type Variant = "primary" | "secondary" | "quiet" | "danger" | "light";
 const BASE =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-control py-2 text-base font-semibold transition-colors disabled:opacity-60";
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-accent px-4 text-white hover:bg-accent-deep",
-  secondary: "border border-edge bg-surface px-4 text-ink hover:bg-wash",
+  primary: "btn-primary bg-accent px-4 text-white hover:bg-accent-deep",
+  secondary: "btn-secondary border border-edge bg-surface px-4 text-ink hover:bg-wash",
   quiet: "-mx-2 px-2 text-accent underline decoration-1 underline-offset-4 hover:bg-wash hover:decoration-2",
   danger: "border border-danger bg-surface px-4 text-danger hover:bg-danger-wash",
   light: "bg-white px-4 text-accent-deep hover:bg-accent-soft",

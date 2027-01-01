@@ -19,7 +19,8 @@
   --color-caution: #8a5a00;
   --color-caution-wash: #fff4db;
 
-  --radius-control: 4px;
+  --radius-control: 8px;
+  --radius-panel: 16px;
   --breakpoint-xs: 26rem;
 }
 
@@ -92,12 +93,47 @@
   }
 }
 
+/* The dark top of every page. The border image carries its colour to both edges of the window without a scroll bar. */
+.page-band {
+  border-image: conic-gradient(var(--color-accent-deep) 0 0) fill 0 / 0 / 0 100vmax;
+
+  & .link {
+    color: #ffffff;
+  }
+  & .btn-primary {
+    background: #ffffff;
+    color: var(--color-accent-deep);
+    &:hover {
+      background: var(--color-accent-soft);
+    }
+  }
+  & .btn-secondary {
+    border-color: rgb(255 255 255 / 0.55);
+    background: transparent;
+    color: #ffffff;
+    &:hover {
+      background: rgb(255 255 255 / 0.12);
+    }
+  }
+}
+
+@utility panel {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
 .rows {
   border-block: 1px solid var(--color-line);
 
   & > * + * {
     border-top: 1px solid var(--color-line);
   }
+}
+
+/* The edge of a sheet already closes the list. */
+.panel .rows {
+  border-bottom: 0;
 }
 
 /* A section already has its own rules, so a list that fills it needs none around it. */

@@ -73,8 +73,9 @@ export const api = {
 
   // Diagnosis
   sessions: (deviceId?: string) => get<SessionSummary[]>("/diagnosis", deviceId ? { device_id: deviceId } : undefined),
-  startSession: (device_id: string, description: string, image_ids: string[]) =>
-    post<Session>("/diagnosis/start", { device_id, description, image_ids }),
+  /** `allow_online`: the user agreed that this description may go to an online language model. */
+  startSession: (device_id: string, description: string, image_ids: string[], allow_online: boolean) =>
+    post<Session>("/diagnosis/start", { device_id, description, image_ids, allow_online }),
   session: (id: string) => get<Session>(`/diagnosis/${id}`),
   answer: (id: string, question_key: string, values: string[]) =>
     post<Session>(`/diagnosis/${id}/answer`, { question_key, values }),

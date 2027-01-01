@@ -3,7 +3,9 @@ from app.schemas.common import OutModel
 
 class LanguageModelInfo(OutModel):
     available: bool
+    provider: str | None
     model: str | None
+    online: bool
 
 
 class VisionInfo(OutModel):

@@ -13,7 +13,7 @@ from app.main import app, create_app
 def test_health_and_capabilities_describe_this_server(api, vision):
     assert api.get("/health") == {"status": "ok"}
     assert api.get("/capabilities") == {
-        "language_model": {"available": False, "model": None},
+        "language_model": {"available": False, "provider": None, "model": None, "online": False},
         "vision": {"available": True, "provider": "fake", "model": "fake-vision"},
         "photos": {"max_mb": 8, "max_per_upload": 10},
     }

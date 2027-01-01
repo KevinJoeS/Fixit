@@ -19,13 +19,13 @@ interface OutcomePanelProps {
 export function OutcomePanel({ outcome, reasons, heading: Heading }: OutcomePanelProps) {
   const Icon = ICONS[outcome];
   return (
-    <div className="rounded-control border border-accent bg-accent-soft p-5">
-      <p className="text-sm font-semibold">Recommendation</p>
-      <Heading className="mt-0.5 flex items-start gap-3 text-2xl font-bold text-accent-deep">
-        <Icon aria-hidden className="mt-1 size-6 shrink-0" />
+    <div className="on-dark rounded-panel bg-accent-deep p-6 text-white sm:p-7">
+      <p className="font-semibold text-accent-soft">Recommendation</p>
+      <Heading className="mt-1 flex items-start gap-3 text-2xl font-extrabold sm:text-3xl">
+        <Icon aria-hidden className="mt-1 size-7 shrink-0" />
         {OUTCOME[outcome]}
       </Heading>
-      <ul className="mt-3 list-disc space-y-1 pl-5">
+      <ul className="mt-4 list-disc space-y-1.5 pl-5">
         {reasons.map((reason) => (
           <li key={reason}>{reason}</li>
         ))}

@@ -1178,8 +1178,12 @@ export interface components {
         LanguageModelInfo: {
             /** Available */
             available: boolean;
+            /** Provider */
+            provider: string | null;
             /** Model */
             model: string | null;
+            /** Online */
+            online: boolean;
         };
         /** OptionOut */
         OptionOut: {
@@ -1666,6 +1670,11 @@ export interface components {
              * @default []
              */
             image_ids: string[];
+            /**
+             * Allow Online
+             * @default false
+             */
+            allow_online: boolean;
         };
         /** StepOut */
         StepOut: {

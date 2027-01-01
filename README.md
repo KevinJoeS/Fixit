@@ -115,7 +115,7 @@ The five cases show a finished repair, a recommended repair, a replacement, a ch
 
 ## Optional: AI
 
-FixIt works without any AI, and none of your data leaves the computer. Fixed rules read your description, weigh the evidence and write the summaries. An optional image model, which also runs locally, screens photos for possible damage. Without it, photos are stored but not analysed.
+FixIt works without any AI, and none of your data leaves the computer unless you turn on Gemini below and agree to it for a check. Fixed rules read your description, weigh the evidence and write the summaries. An optional image model, which also runs locally, screens photos for possible damage. Without it, photos are stored but not analysed.
 
 **Local image model.** Download it once (about 155 MB), then restart the API. Without Docker:
 
@@ -132,6 +132,15 @@ docker compose restart api
 
 Read [its limits](ml/image_analysis/README.md) first. The makers of the model advise against real use before it has been tested for the task.
 
+**Google Gemini (online).** It can suggest which problem a description means, for example if it has spelling mistakes or is in another language. Create a key in [Google AI Studio](https://aistudio.google.com), put it into `.env` as `GEMINI_API_KEY`, and restart the API.
+
+- It gets the description only, and only if the user ticks a box for that check. Photos, answers and device details are never sent. FixIt removes email addresses and long numbers first, but it cannot recognise names.
+- The safety engine reads the description before that. If it finds a danger, nothing is sent.
+- Gemini only suggests. Unless the rules found the same problem, the user confirms it. The rules ask the questions and decide.
+- Without internet, or over the usage limit, the rules go on alone.
+
+Read [Google's terms](https://ai.google.dev/gemini-api/terms) before others use it. As of December 2026, free use means that Google may use the text to improve its products and that people may read it. Personal or confidential information must not be sent. Users must be 18 or older, the service is meant for developers and not for consumer use, and apps for users in the EEA, Switzerland or the UK need the paid service.
+
 ## Settings
 
 All settings are environment variables. [.env.example](.env.example) lists the usual ones. These have sensible defaults and work without Docker. For Docker, add them to `docker-compose.yml` first.
@@ -140,6 +149,7 @@ All settings are environment variables. [.env.example](.env.example) lists the u
 | --- | --- | --- |
 | `MAX_IMAGE_MB`, `MAX_IMAGES_PER_DEVICE` | 8, 40 | photo limits |
 | `CLIP_THRESHOLD`, `CLIP_MODEL_DIR` | 0.85, `ml/models/…` | the local image model |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | the Gemini model, used only with a key |
 
 ## Tests and evaluation
 
@@ -179,7 +189,7 @@ backend/
   app/api/routes/         HTTP only, no business logic
   app/services/           safety, troubleshooting, repairability, replacement, impact, vision, reporting
   app/diagnostic_rules/   the rules as YAML files, one folder per device category
-  app/ai/                 interface for a language model, none is included
+  app/ai/                 language model interface and the optional Gemini client
   app/models, schemas     database tables, and what the API accepts and returns
   migrations/, tests/
 frontend/src/             pages, components, layouts, services, hooks, contexts, types, utils, styles

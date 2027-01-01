@@ -57,6 +57,8 @@ class DiagnosisService:
         self.db = db
         self.safety = safety
         self.model = model
+        # An online model reads the description if the user agreed, and nothing else.
+        self.local_model = None if model and model.online else model
 
     # Loading
 
@@ -110,7 +112,13 @@ class DiagnosisService:
     # Starting
 
     def start(
-        self, user: User, device_id: uuid.UUID, description: str, image_ids: list[uuid.UUID]
+        self,
+        user: User,
+        device_id: uuid.UUID,
+        description: str,
+        image_ids: list[uuid.UUID],
+        *,
+        allow_online: bool = False,
     ) -> DiagnosticSession:
         device = devices.get(self.db, user, device_id)
         blocking = [a for a in devices.open_alerts(self.db, [device.id]) if a.severity == "critical"]
@@ -124,7 +132,8 @@ class DiagnosisService:
 
         # The safety check reads the user's own words first, before any model does.
         hits = self.safety.check_text(description)
-        extraction = extract(category, description, None if hits else self.model)
+        model = self.model if allow_online else self.local_model
+        extraction = extract(category, description, None if hits else model)
         if extraction.method == "llm":
             extraction.symptoms = [
                 item for item in extraction.symptoms if self.safety.screen_observation(item["label"]) is None
@@ -343,7 +352,9 @@ class DiagnosisService:
                 if problem.group == group and problem.key not in likely
             ]
         options.append({"value": NOT_LISTED, "label": "My problem is not listed", "group": None})
-        if len(likely) > 1:
+        if likely and session.problem.extraction_method == "llm":
+            reason = "A language model suggested the first one from your description. Check that it fits."
+        elif len(likely) > 1:
             reason = "Your description could fit more than one problem."
         elif likely:
             reason = "FixIt picked the first one from your description."
@@ -367,7 +378,7 @@ class DiagnosisService:
         session.finished_at = datetime.now(UTC)
         self._store_faults(session)
         session.summary, session.summary_method = narration.summarise(
-            self.problem(session), self.states(session), stopped=stopped, model=self.model, safety=self.safety
+            self.problem(session), self.states(session), stopped=stopped, model=self.local_model, safety=self.safety
         )
         self.db.flush()
 
@@ -427,7 +438,7 @@ class DiagnosisService:
             "help": current.help_text,
             "options": [option["label"] for option in current.options],
         }
-        text, method = narration.explain_question(question, message, model=self.model, safety=self.safety)
+        text, method = narration.explain_question(question, message, model=self.local_model, safety=self.safety)
         return ExplainOut(text=text, method=method)
 
     # Presentation
@@ -484,7 +495,7 @@ class DiagnosisService:
             alerts=[AlertOut.model_validate(alert) for alert in self._alerts(session)],
             missing_information=DiagnosticEngine(category).missing_information(problem, answers) if problem else [],
             images=[images.to_out(image) for image in session.images],
-            assistant_available=self.model is not None,
+            assistant_available=self.local_model is not None,
         )
 
     def _alerts(self, session: DiagnosticSession) -> list[SafetyAlert]:

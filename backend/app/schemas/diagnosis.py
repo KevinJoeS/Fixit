@@ -15,6 +15,8 @@ class StartDiagnosisIn(ApiModel):
     device_id: uuid.UUID
     description: Annotated[str, Field(min_length=5, max_length=2000)]
     image_ids: Annotated[list[uuid.UUID], Field(max_length=20)] = []
+    # Consent for this check only: the description may be sent to an online language model.
+    allow_online: bool = False
 
 
 class AnswerIn(ApiModel):

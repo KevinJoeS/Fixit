@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | [scenarios/laptop.yaml](scenarios/laptop.yaml) | 15 complete checks: description, answers and expected result | made up during development |
 | [phrasings/laptop.yaml](phrasings/laptop.yaml) | 66 ways to describe a problem, with the problem that should be recognised | made up during development |
+| [descriptions/laptop.yaml](descriptions/laptop.yaml) | 40 held-back descriptions, with everyday words, spelling mistakes, Tamil and Hindi | made up during development. No native speaker has checked the Tamil and Hindi ones. |
 | [safety/statements.yaml](safety/statements.yaml) | dangers, harmless sentences, unsafe instructions and safe explanations | made up during development |
 | `images/` | labelled photos. **There are none yet.** | supplied by you, never committed |
 
@@ -30,6 +31,8 @@ A scenario that should stop for safety lists the dangers under `safety` instead.
 ## Held-back sentences
 
 `unseen_hazards` holds 51 descriptions of danger that no pattern was tuned for. **Do not adjust a pattern to fit them.** They are only useful while the rules have never seen them. If you tune on them, move them to `hazards` and have someone else write new ones.
+
+The same goes for `descriptions/laptop.yaml`, which compares the rules with the online language model.
 
 ## Labelled photos
 

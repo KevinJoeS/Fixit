@@ -5,10 +5,10 @@ import { CountBars } from "./CountBars";
 
 function Figure({ label, value, note }: { label: string; value: string; note: string }) {
   return (
-    <div>
+    <div className="rounded-control bg-wash p-4">
       <dt className="font-semibold">{label}</dt>
       <dd>
-        <span className="block text-3xl font-bold">{value}</span>
+        <span className="block text-4xl font-extrabold tracking-tight text-accent-deep">{value}</span>
         <span className="block text-sm text-muted">{note}</span>
       </dd>
     </div>
@@ -19,7 +19,7 @@ function Figure({ label, value, note }: { label: string; value: string; note: st
 export function ImpactOverview({ impact }: { impact: Impact }) {
   return (
     <div className="space-y-8">
-      <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-3">
+      <dl className="grid gap-4 sm:grid-cols-3">
         <Figure
           label="E-waste avoided"
           value={`${formatNumber(impact.waste_avoided_kg)} kg`}

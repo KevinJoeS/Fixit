@@ -85,7 +85,7 @@ function Rows({ faults, numbers, compact, heading: Heading }: Required<FaultList
       {faults.map((fault) => {
         const number = fault.part ? numbers[fault.part] : undefined;
         const title = (
-          <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4">
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <span className={isLeading(fault) ? "font-bold" : "font-semibold text-muted"}>
               {number !== undefined && (
                 <span className="mr-2 inline-grid size-6 place-items-center rounded-full bg-ink text-sm font-bold text-white">

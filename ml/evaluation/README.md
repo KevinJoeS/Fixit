@@ -1,6 +1,6 @@
 # Evaluation
 
-Run both scripts in `backend`, with its virtual environment active.
+Run the scripts in `backend`, with its virtual environment active.
 
 ## Rules and safety
 
@@ -37,6 +37,26 @@ The rules and the test sentences were written together, and the rules were impro
 The patterns were improved after the first and the second set, but not after the third. The third set is now part of 51 held-back dangers that no pattern was tuned for. Of these, **14 stop the check at once. 35 more point the safety question at the right danger. 2 do neither:** "the laptop looks pregnant" and "the seam at the front has opened by itself". The middle figure is optimistic: the words that point the question were chosen after these sentences were written, by the same person.
 
 The lesson: patterns cannot be relied on to catch every danger in free text. Every check therefore begins with a safety question that lists all of them, whatever the description says. In that question, one click is enough to stop.
+
+### Recognising new descriptions
+
+`compare_descriptions.py` uses 40 other descriptions, written from the problem titles alone. No rule was tuned to them. The rules named the right problem in **9 of 40**:
+
+| Descriptions | Right | Wrong | Not recognised |
+| --- | --- | --- | --- |
+| Everyday words | 7 of 25 | 1 | 17 |
+| Spelling mistakes | 1 of 6 | 0 | 5 |
+| Tamil and Hindi | 1 of 9 | 0 | 8 |
+
+If FixIt does not recognise the problem, the user picks it from a list, so a check can still go on. But the 66 of 66 above say little about real users.
+
+With a Gemini key, this repeats the test with its help. It sends the made-up descriptions to Google:
+
+```sh
+python ../ml/evaluation/compare_descriptions.py --online
+```
+
+**There are no results with Gemini yet.** Whatever they show, they measure whether a description is understood, not whether a diagnosis is right.
 
 ### What is missing
 

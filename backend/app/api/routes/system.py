@@ -18,7 +18,12 @@ def health(db: Db) -> dict[str, str]:
 def capabilities(model: Model, vision: Vision, settings: AppSettings) -> Capabilities:
     """Which AI features this server really has, so the interface never pretends."""
     return Capabilities(
-        language_model=LanguageModelInfo(available=model is not None, model=model.model if model else None),
+        language_model=LanguageModelInfo(
+            available=model is not None,
+            provider=model.provider if model else None,
+            model=model.model if model else None,
+            online=model is not None and model.online,
+        ),
         vision=VisionInfo(
             available=vision is not None,
             provider=vision.provider if vision else None,

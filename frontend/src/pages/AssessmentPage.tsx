@@ -132,8 +132,8 @@ function Assess({ session, saved }: { session: Session; saved: Assessment | null
 
   return (
     <>
-      <div className="grid gap-x-14 gap-y-10 border-t border-line pt-8 lg:grid-cols-2">
-        <form className="min-w-0 space-y-7" onSubmit={(event) => event.preventDefault()}>
+      <div className="grid items-start gap-x-8 gap-y-8 lg:grid-cols-2">
+        <form className="panel min-w-0 space-y-7 p-5 sm:p-7" onSubmit={(event) => event.preventDefault()}>
           {otherCurrency && !savedForm && (
             <Notice>
               You saved your costs in {otherCurrency}. FixIt knows no exchange rates, so please enter them in {currency}.
@@ -243,7 +243,7 @@ function Assess({ session, saved }: { session: Session; saved: Assessment | null
         </form>
 
         <div className="min-w-0">
-          <div className="space-y-8 lg:sticky lg:top-6">
+          <div className="space-y-5 lg:sticky lg:top-6">
             <ErrorNotice error={error} />
             {!result && !error && <Loading>Weighing the options</Loading>}
             {result && (
@@ -252,20 +252,22 @@ function Assess({ session, saved }: { session: Session; saved: Assessment | null
               </div>
             )}
             {result && canCompare && result.outcome !== "professional_inspection_required" && (
-              <CostSlider
-                repair={repair}
-                replacement={replacement}
-                currency={currency}
-                switchPoint={result.switch_point}
-                onChange={(value) => set("repair", String(value))}
-              />
+              <div className="panel p-5 sm:p-7">
+                <CostSlider
+                  repair={repair}
+                  replacement={replacement}
+                  currency={currency}
+                  switchPoint={result.switch_point}
+                  onChange={(value) => set("repair", String(value))}
+                />
+              </div>
             )}
           </div>
         </div>
       </div>
 
       {result && (
-        <div className="pt-10">
+        <div className="pt-8">
           <Section title="Side by side">
             <div className="max-w-3xl">
               <ComparisonTable rows={result.comparison} />
@@ -294,7 +296,7 @@ function Assess({ session, saved }: { session: Session; saved: Assessment | null
               <Bullets items={result.uncertainties} />
             </Section>
           )}
-          <div className="space-y-4 border-t border-line pt-6">
+          <div className="space-y-4 pt-2">
             <ErrorNotice error={save.error ?? report.error} />
             {savedForm === form && <Notice tone="success">Saved. Reports for this check will include it.</Notice>}
             <div className="flex flex-wrap gap-3">

@@ -1,6 +1,6 @@
 # How FixIt decides
 
-Everything on this page is calculated by plain code from the rule files. No model takes part, and the same answers always give the same result.
+Everything on this page is calculated by plain code from the rule files. No model takes part, and the same answers always give the same result. The optional online model can only suggest which problem a description means.
 
 - [Causes and evidence](#causes-and-evidence)
 - [The next question](#the-next-question)
