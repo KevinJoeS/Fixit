@@ -16,7 +16,6 @@ export function AppLayout() {
   const moving = useNavigation().state !== "idle";
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
-  const demoMode = import.meta.env.VITE_DEMO_MODE === "true";
 
   useEffect(() => {
     // After a page change the keyboard starts at the new content, not at the link that was used.
@@ -60,12 +59,7 @@ export function AppLayout() {
           </nav>
         </div>
       </header>
-      {demoMode && (
-        <aside className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-sm text-amber-950">
-          Hackathon Demo Mode: Data is temporary and may reset when the backend restarts. Please don't enter personal
-          information.
-        </aside>
-      )}
+
       <main ref={main} id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-10 outline-none sm:px-6 sm:pb-14">
         <ProfileProvider>
           <Outlet />
