@@ -20,7 +20,9 @@ class Settings(BaseSettings):
 
     environment: Literal["development", "test", "production"] = "development"
 
-    database_url: str
+    # PostgreSQL remains the default for production. Demo mode supplies SQLite itself.
+    database_url: str | None = None
+    demo_mode: bool = False
     cors_origins: str = "http://localhost:5173"
     # Host names FixIt answers to. Without a sign-in, this keeps other websites from reading
     # the data by pointing their own name at this computer (DNS rebinding).

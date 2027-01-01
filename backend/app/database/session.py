@@ -5,14 +5,27 @@ from functools import lru_cache
 
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import StaticPool
 
 from app.core.config import get_settings
 
 
 @lru_cache
 def get_engine() -> Engine:
-    # In UTC everywhere, so that times do not depend on the settings of the database server.
-    return create_engine(get_settings().database_url, pool_pre_ping=True, connect_args={"options": "-c timezone=UTC"})
+    settings = get_settings()
+    if settings.demo_mode:
+        return create_engine(
+            "sqlite+pysqlite://",
+            connect_args={"check_same_thread": False},
+            poolclass=StaticPool,
+        )
+    if not settings.database_url:
+        raise RuntimeError("DATABASE_URL is required unless DEMO_MODE=true.")
+    return create_engine(
+        settings.database_url,
+        pool_pre_ping=True,
+        connect_args={"options": "-c timezone=UTC"},
+    )
 
 
 @lru_cache

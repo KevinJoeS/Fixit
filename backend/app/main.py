@@ -15,7 +15,10 @@ from app.ai.llm import get_language_model
 from app.api.routes import dashboard, devices, diagnosis, images, profile, repair, reports, system
 from app.core.config import get_settings
 from app.core.errors import AppError
+from app.database.base import Base
 from app.database.session import get_session_factory
+from app.database.session import get_engine
+import app.models  # noqa: F401 - register ORM models before create_all
 from app.diagnostic_rules.loader import get_categories
 from app.services import profile as profiles
 from app.services.safety.engine import get_safety_engine
@@ -31,9 +34,16 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     """Refuses to start with broken or unsafe rules, then loads the models once."""
     categories, safety = get_categories(), get_safety_engine()
     check_rule_text(categories, safety)
+    settings = get_settings()
+    if settings.demo_mode:
+        Base.metadata.create_all(get_engine())
     with get_session_factory().begin() as db:
         added = sync_rules(db, categories, safety)
-        profiles.current(db)  # creates it on the first start
+        user = profiles.current(db)
+        if settings.demo_mode:
+            from app.demo_seed import seed_demo_data
+            seeded = seed_demo_data(db, user)
+            logger.info("Demo mode enabled; seeded %d sample devices.", seeded)
     model, vision = get_language_model(), get_vision_provider()
     logger.info(
         "Rules ready (%d new versions). Language model: %s. Vision: %s.",

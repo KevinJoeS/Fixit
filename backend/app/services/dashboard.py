@@ -5,7 +5,6 @@ from collections import Counter
 from datetime import UTC, datetime
 
 from sqlalchemy import func, select
-from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import Session
 
 from app.diagnostic_rules.loader import get_categories
@@ -31,10 +30,11 @@ def _latest_outcomes(db: Session, user: User) -> dict[uuid.UUID, str]:
     query = (
         select(RepairAssessment.device_id, RepairAssessment.outcome)
         .where(RepairAssessment.user_id == user.id)
-        .order_by(RepairAssessment.device_id, RepairAssessment.created_at.desc())
-        .ext(distinct_on(RepairAssessment.device_id))
+        .order_by(RepairAssessment.created_at.desc())
     )
-    outcomes = {device_id: outcome for device_id, outcome in db.execute(query)}
+    outcomes: dict[uuid.UUID, str] = {}
+    for device_id, outcome in db.execute(query):
+        outcomes.setdefault(device_id, outcome)
     for alert in devices.open_alerts(db, [device.id for device in devices.list_for(db, user)]):
         if alert.severity == "critical":
             outcomes[alert.device_id] = "professional_inspection_required"
